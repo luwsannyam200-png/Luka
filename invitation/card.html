@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Хэвлэх урилгын карт</title>
-<meta name="claude:search" content="Printable New Year invitation card for a planning team, sized A5. It shows a candy-decorated Christmas tree with a toy dump truck and a treasure chest, a QR code to scan, and three steps; the printed card is also the target that a phone camera recognises to show the 3D tree in augmented reality.">
+<meta name="claude:search" content="Printable New Year invitation card for a planning team, sized A5. It shows a candy-decorated Christmas tree wrapped by a spiral road, a T7H dump truck and a treasure chest, a QR code to scan, and three steps; the printed card is also the target that a phone camera recognises to show the 3D tree in augmented reality.">
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* The printed card is also the AR image target: keep it rich in detail and high in contrast. */
@@ -21,7 +21,8 @@ h1 span{display:block;color:#ff5a6e}
 .scene{position:absolute;left:0;right:0;top:350px;height:860px}
 .scene svg.tree{position:absolute;left:310px;width:580px;top:10px}
 .ground{position:absolute;left:120px;right:120px;top:700px;height:190px;border-radius:50%;background:radial-gradient(closest-side,#f4fbf8 0%,#cfe5df 70%,rgba(207,229,223,0) 100%)}
-.truck{position:absolute;left:70px;top:690px;width:300px}
+.truck{position:absolute;left:40px;top:700px;width:330px}
+.truck svg{display:block;width:100%}
 .chest{position:absolute;right:60px;top:660px;width:280px}
 .panel{position:absolute;left:60px;right:60px;bottom:60px;height:420px;background:#f4f7f2;color:#0b201c;border-radius:36px;display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center;padding:40px 48px;border:8px solid #d7263d}
 #qr{width:340px;height:340px;background:#fff;padding:14px;border-radius:18px;border:4px solid #0f3a33}
@@ -44,15 +45,7 @@ h1 span{display:block;color:#ff5a6e}
   <div class="scene">
     <div class="ground"></div>
     <svg class="tree" id="tree" viewBox="0 0 300 440"></svg>
-    <svg class="truck" viewBox="0 0 130 78">
-      <ellipse cx="66" cy="74" rx="58" ry="4" fill="#000" opacity=".22"/>
-      <rect x="44" y="4" width="16" height="14" rx="2" fill="#d7263d"/><rect x="50" y="4" width="4" height="14" fill="#ffd66b"/><rect x="44" y="9" width="16" height="4" fill="#ffd66b"/>
-      <path d="M6 16 L84 12 L88 44 L14 44 Z" fill="#f2b705"/><path d="M6 16 L84 12 L85 20 L9 24 Z" fill="#ffd34d"/><path d="M14 44 L88 44 L87 38 L13 38 Z" fill="#c48f00"/>
-      <path d="M84 12 L114 16 L114 22 L86 20 Z" fill="#e0a800"/>
-      <rect x="90" y="22" width="22" height="20" rx="3" fill="#f2b705"/><rect x="95" y="25" width="14" height="9" rx="2" fill="#bfe6f2"/><rect x="95" y="25" width="5" height="9" fill="#e9f8fc"/>
-      <rect x="10" y="42" width="108" height="9" rx="3" fill="#2a2a2a"/><rect x="112" y="44" width="8" height="5" fill="#ffe9a0"/>
-      <circle cx="32" cy="58" r="15" fill="#1b1b1b"/><circle cx="32" cy="58" r="7" fill="#8a8a8a"/><circle cx="96" cy="58" r="15" fill="#1b1b1b"/><circle cx="96" cy="58" r="7" fill="#8a8a8a"/>
-    </svg>
+    <div class="truck" id="ctruck"></div>
     <svg class="chest" viewBox="0 0 220 190">
       <ellipse cx="110" cy="182" rx="98" ry="7" fill="#000" opacity=".25"/>
       <rect x="20" y="92" width="180" height="86" rx="8" fill="#8a4a22"/><rect x="20" y="92" width="180" height="14" fill="#6b3818"/>
@@ -81,6 +74,7 @@ h1 span{display:block;color:#ff5a6e}
   const q = qrcode(0, 'M'); q.addData(URL_QR); q.make();
   document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 0, scalable: true});
   drawTreeArt(document.getElementById('tree'));
+  document.getElementById('ctruck').innerHTML = T7H_SVG;
   // seeded snowflakes and sparkles give the camera plenty of detail to lock on to
   let s = 42; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
   let f = '';

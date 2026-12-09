@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Төлөвлөгчдийн шинэ жилийн урилга</title>
-<meta name="claude:search" content="Interactive New Year party invitation for a planning team. It opens with a QR code to scan, then a word puzzle where the letters of PLANNERS must be put in order after WE ARE. Solving it opens an augmented reality view where the printed card comes alive, with a 3D version also available, and a 2D scene that lights up a tall candy-decorated Christmas tree with glowing striped rings with a toy mining dump truck driving around it, and a magic chest that opens to reveal the invitation with confetti and falling paper.">
+<meta name="claude:search" content="Interactive New Year party invitation for a planning team. It opens with a QR code to scan, then a word puzzle where the letters of PLANNERS must be put in order after WE ARE. Solving it opens an augmented reality view where the printed card comes alive, with a 3D version also available, and a 2D scene that lights up a tall candy-decorated Christmas tree wrapped by a glowing candy-striped spiral road on which a T7H dump truck climbs up and down, and a magic chest that opens to reveal the invitation with confetti and falling paper.">
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE occasion: warm, festive, a little playful for colleagues
-   IDEA a winter night at the mine: the planners' tree, a haul truck toy circling it, a treasure chest holding the invitation
+   IDEA a winter night at the mine: the planners' tree wrapped by a spiral haul road, a T7H truck climbing it, a treasure chest holding the invitation
    PICTURE lit tree with orbiting yellow dump truck; chest beside it; QR ticket and letter-tile puzzle before it
    COLOUR deep spruce night #0a2420, snow white, holly red #d7263d, truck yellow #f2b705
    TYPE Unbounded (display) + Nunito (text), both with Cyrillic
@@ -67,7 +67,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .stage{position:relative;width:100%;max-width:560px;aspect-ratio:1/1.2;margin:0 auto}
 .stage>svg.tree{position:absolute;left:17%;width:66%;bottom:8%;z-index:2;overflow:visible}
 .ground{position:absolute;left:2%;right:2%;bottom:0;height:24%;border-radius:50%;background:radial-gradient(closest-side,#f4fbf8 0%,#cfe5df 70%,rgba(207,229,223,0) 100%);z-index:0}
-.truck{position:absolute;left:0;top:0;width:28%;z-index:1;will-change:transform}
+.truck{position:absolute;left:0;top:0;width:12%;z-index:1;will-change:transform;transform-origin:50% 93%}
 .truck svg{display:block;width:100%;overflow:visible}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -140,18 +140,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     <div class="stage" id="stage">
       <div class="ground"></div>
       <svg class="tree" id="tree" viewBox="0 0 300 440" aria-label="Чихэр, жигнэмэгээр чимэглэсэн, гэрэлт цагирагтай шинэ жилийн мод"></svg>
-      <div class="truck" id="truck">
-        <svg viewBox="0 0 130 78" aria-label="Тоглоом тээврийн машин">
-          <ellipse cx="66" cy="74" rx="58" ry="4" fill="#000" opacity=".22"/>
-          <rect x="44" y="4" width="16" height="14" rx="2" fill="#d7263d"/><rect x="50" y="4" width="4" height="14" fill="#ffd66b"/><rect x="44" y="9" width="16" height="4" fill="#ffd66b"/>
-          <path d="M6 16 L84 12 L88 44 L14 44 Z" fill="#f2b705"/><path d="M6 16 L84 12 L85 20 L9 24 Z" fill="#ffd34d"/><path d="M14 44 L88 44 L87 38 L13 38 Z" fill="#c48f00"/>
-          <path d="M84 12 L114 16 L114 22 L86 20 Z" fill="#e0a800"/>
-          <rect x="90" y="22" width="22" height="20" rx="3" fill="#f2b705"/><rect x="95" y="25" width="14" height="9" rx="2" fill="#bfe6f2"/><rect x="95" y="25" width="5" height="9" fill="#e9f8fc"/>
-          <rect x="10" y="42" width="108" height="9" rx="3" fill="#2a2a2a"/><rect x="112" y="44" width="8" height="5" fill="#ffe9a0"/>
-          <g class="wheel"><circle cx="32" cy="58" r="15" fill="#1b1b1b"/><circle cx="32" cy="58" r="7" fill="#8a8a8a"/><rect x="30" y="45" width="4" height="26" fill="#333"/></g>
-          <g class="wheel"><circle cx="96" cy="58" r="15" fill="#1b1b1b"/><circle cx="96" cy="58" r="7" fill="#8a8a8a"/><rect x="94" y="45" width="4" height="26" fill="#333"/></g>
-        </svg>
-      </div>
+      <div class="truck" id="truck" aria-label="2025 оны T7H тээврийн машин"></div>
     </div>
     <div class="chestbox">
       <button class="chest" id="chest" aria-label="Шидэт авдрыг нээх">
@@ -261,22 +250,28 @@ function check(){
 /* ---------- tree ---------- */
 drawTreeArt($('tree'));
 
-/* ---------- truck orbit ---------- */
+/* ---------- T7H truck climbing the spiral road ---------- */
 {
-  const tr = $('truck'), st = $('stage');
-  let t = Math.PI * .5, last = performance.now();
+  const tr = $('truck'), st = $('stage'), tree = $('tree');
+  tr.innerHTML = T7H_SVG;
+  const t0 = performance.now(), PERIOD = reduce ? 40000 : 16000;
   function loop(now){
-    const dt = Math.min(50, now - last); last = now;
     if (state.step === 3) {
-      t += dt * (reduce ? .00025 : .0009);
-      const W = st.clientWidth, H = st.clientHeight, s = Math.sin(t), c = Math.cos(t);
-      const depth = (s + 1) / 2;
-      const sc = .62 + .38 * depth, tw = tr.offsetWidth;
-      const x = W/2 + c * W * .4 - tw/2, y = H * .8 + s * H * .09 - tw * .6;
-      const dir = -s < 0 ? -1 : 1; // moving right when -sin(t) > 0
-      tr.style.transform = `translate(${x}px,${y}px) scale(${(sc*dir).toFixed(3)},${sc.toFixed(3)})`;
-      tr.style.zIndex = s > 0 ? 3 : 1;
-      tr.style.filter = s > 0 ? 'none' : 'brightness(.7)';
+      const ph = ((now - t0) / PERIOD) % 2, up = ph < 1;
+      const lin = up ? ph : 2 - ph, u = .5 - Math.cos(lin * Math.PI) / 2;
+      const sr = st.getBoundingClientRect(), tb = tree.getBoundingClientRect(), f = tb.width / 300;
+      const p = treeRoad(u), q = treeRoad(Math.min(1, Math.max(0, u + (up ? .004 : -.004))));
+      let dx = (q.x - p.x), dy = (q.y - p.y);
+      if (Math.abs(dx) + Math.abs(dy) < 1e-6) { dx = up ? 1 : -1; dy = 0; }
+      const left = dx < 0;
+      let tilt = Math.atan2(dy, dx); if (left) tilt = tilt > 0 ? tilt - Math.PI : tilt + Math.PI;
+      tilt = Math.max(-.45, Math.min(.45, tilt));
+      const sc = .55 + .45 * (1 - u), w = 74 * f * sc, h = w * 84 / 160;
+      tr.style.width = w + 'px';
+      const X = tb.left - sr.left + p.x * f, Y = tb.top - sr.top + p.y * f;
+      tr.style.transform = `translate(${(X - w / 2).toFixed(1)}px,${(Y - h * .93).toFixed(1)}px) rotate(${tilt.toFixed(3)}rad) scaleX(${left ? -1 : 1})`;
+      tr.style.zIndex = p.front ? 3 : 1;
+      tr.style.filter = p.front ? 'none' : 'brightness(.65)';
     }
     requestAnimationFrame(loop);
   }
