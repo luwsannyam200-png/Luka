@@ -216,6 +216,7 @@ function show(n){
   for (const i of [1,2,3]) $('s'+i).classList.toggle('on', i === n);
   if (n === 3) setTimeout(() => $('stage').classList.add('lit'), 500);
   if (n === 2) buildPuzzle();
+  if (n === 2 || n === 3) window.envCam?.start(); else window.envCam?.stop();
 }
 function route(){
   const h = location.hash.slice(1);
@@ -317,7 +318,7 @@ function snapIn(){
     hint('WE ARE PLANNERS! Сайн байна. Одоо урилгын картаа бэлдээрэй…', 'good'); $('s2').classList.add('solved');
     const r = hole.getBoundingClientRect();
     burst((r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight, 110);
-    setTimeout(() => { location.href = 'ar.html'; }, reduce ? 1800 : 2800);
+    setTimeout(() => { window.envCam?.stop(); location.href = 'ar.html'; }, reduce ? 1800 : 2800);
   }, 560);
 }
 pc.addEventListener('pointerdown', e => {
@@ -467,6 +468,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 }
 </script>
 <script src="bokeh.js"></script>
+<script src="env.js"></script>
 <script src="event.js"></script>
 <script src="music.js"></script>
 </body>
