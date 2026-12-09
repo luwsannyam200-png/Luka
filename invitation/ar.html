@@ -9,12 +9,12 @@
 <style>
 /* VOICE festive, playful; IDEA the printed card comes alive on the table
    PICTURE the live camera (or 3D table view) with the tree, truck and chest
-   COLOUR deep spruce #0a2420, snow white, holly red #d7263d, truck yellow #f2b705
+   COLOUR company palette only: near-black #121110, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded + Nunito; LAYOUT full-screen view, one hint bar at the bottom, one start sheet */
-:root{color-scheme:dark;--bg:#0a2420;--ink:#f4f7f2;--mut:#b9cfc8;--red:#d7263d;--yel:#f2b705;--gold:#ffd66b;--snow:#eaf4f1}
+:root{color-scheme:dark;--bg:#121110;--ink:#f5efe4;--mut:#c8a97a;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:radial-gradient(120% 80% at 50% 0%,#14463d 0%,var(--bg) 60%,#061512 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+body{background:radial-gradient(120% 80% at 50% 0%,#221f1a 0%,var(--bg) 60%,#0a0908 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
 h1,h2{font-family:Unbounded,Nunito,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -26,10 +26,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .box{width:min(440px,100%);text-align:center;display:grid;gap:16px;justify-items:center}
 .box h1{font-size:clamp(26px,7vw,36px)}
 .box p{margin:0;color:var(--mut)}
-.thumb{width:min(190px,48vw);border-radius:12px;border:4px solid var(--snow);transform:rotate(-4deg);box-shadow:0 14px 0 -6px #06342d}
-.cta{background:var(--yel);color:#2b1d00;border:0;border-radius:999px;padding:13px 26px;font-weight:800;min-height:48px;box-shadow:0 4px 0 #9a7300}
-.ghost{background:none;border:2px solid #4f8a7d;color:var(--snow);border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700}
-.err{color:#ff9aa7!important;font-weight:700}
+.thumb{width:min(190px,48vw);border-radius:12px;border:4px solid var(--snow);transform:rotate(-4deg);box-shadow:0 14px 0 -6px #8c6f47}
+.cta{background:var(--yel);color:#121110;border:0;border-radius:999px;padding:13px 26px;font-weight:800;min-height:48px;box-shadow:0 4px 0 #8a6500}
+.ghost{background:none;border:2px solid #8c6f47;color:var(--snow);border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700}
+.err{color:#f6b400!important;font-weight:700}
 .hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(4,18,15,.85))}
 .hud[hidden]{display:none}
 .hint{width:100%;text-align:center;font-weight:800;text-shadow:0 2px 6px #000}
@@ -39,17 +39,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @keyframes pulse{50%{transform:scale(1.04);border-color:var(--gold)}}
 .letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:16px;background:rgba(4,18,15,.55)}
 .letter.on{display:grid}
-.card{width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--snow);color:#10241f;border-radius:20px;padding:clamp(22px,5vw,36px);text-align:center;border:6px solid var(--red);outline:2px dashed var(--gold);outline-offset:-14px;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
+.card{width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--snow);color:#121110;border-radius:20px;padding:clamp(22px,5vw,36px);text-align:center;border:6px solid var(--red);outline:2px dashed var(--gold);outline-offset:-14px;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes rise{from{transform:translateY(40vh) scale(.3);opacity:0}}
-.card h2{font-size:clamp(24px,6vw,32px);color:var(--red)}
+.card h2{font-size:clamp(24px,6vw,32px);color:#121110}
 .card .msg{font-size:17px;margin:16px 0 18px}
-.card .msg b{color:#0f3a33}
-.date{display:inline-grid;grid-auto-flow:column;gap:10px;align-items:center;background:#0f3a33;color:#fff;border-radius:14px;padding:10px 18px}
+.card .msg b{color:#1c1a17}
+.date{display:inline-grid;grid-auto-flow:column;gap:10px;align-items:center;background:#1c1a17;color:#fff;border-radius:14px;padding:10px 18px}
 .date .d{font:800 clamp(28px,8vw,40px) Unbounded,sans-serif;color:var(--gold);white-space:nowrap}
 .date .l{font-size:14px;text-align:left;line-height:1.3}
-.card .sign{margin:18px 0 0;font-weight:800;color:#0f3a33}
+.card .sign{margin:18px 0 0;font-weight:800;color:#1c1a17}
 .card .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-.card .ghost{border-color:#0f3a33;color:#0f3a33}
+.card .ghost{border-color:#1c1a17;color:#1c1a17}
 @media(prefers-reduced-motion:reduce){.aim div{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
@@ -96,7 +96,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let inv = null, cam = null, dom = null;
 
 function lights(scene) {
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x335544, 1.6));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a352c, 1.6));
   const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(.5, 1, .8); scene.add(d);
 }
 
@@ -157,12 +157,12 @@ $('nocam').onclick = async () => {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   $('view').append(renderer.domElement);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b2b26);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x121110);
   lights(scene);
   const tex = new THREE.TextureLoader().load('card.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1700 / 1200), new THREE.MeshStandardMaterial({ map: tex, roughness: .8 }));
   card.rotation.x = -Math.PI / 2; scene.add(card);
-  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x5a3a24, roughness: .9 }));
+  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x2a2620, roughness: .9 }));
   table.rotation.x = -Math.PI / 2; table.position.y = -.002; scene.add(table);
   scene.add(inv.root); window.inviteScene = inv;
   cam = new THREE.PerspectiveCamera(42, 1, .01, 20);
@@ -192,7 +192,7 @@ if (location.hash === '#preview') $('nocam').click();
 const fc = $('fx'), fx = fc.getContext('2d');
 const sizeFx = () => { const d = devicePixelRatio || 1; fc.width = innerWidth * d; fc.height = innerHeight * d; fx.setTransform(d, 0, 0, d, 0, 0); };
 const fro = new ResizeObserver(sizeFx); fro.observe(document.body); sizeFx();
-const COL = ['#d7263d', '#f2b705', '#ffd66b', '#6fd3ff', '#ff9de0', '#9dff8a', '#ffffff', '#1e7a5a'];
+const COL = ['#f6b400', '#f6b400', '#ffd24a', '#c8a97a', '#e6d3b3', '#f5efe4', '#121110'];
 let parts = [], rainUntil = 0;
 const piece = (x, y, vx, vy, kind) => ({ x, y, vx, vy, kind, a: Math.random() * 6, va: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, h: kind === 'rib' ? 26 + Math.random() * 20 : 4 + Math.random() * 6, c: COL[Math.random() * COL.length | 0], ph: Math.random() * 6, life: 0 });
 function cannons() {

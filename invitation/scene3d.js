@@ -3,7 +3,7 @@
 // card point (x, yCard) sits at local (x, 0, -yCard).
 import * as THREE from 'three';
 
-const RED = 0xd7263d, GOLD = 0xffd66b, YEL = 0xf2b705;
+const RED = 0xf6b400, GOLD = 0xffd24a, YEL = 0xf6b400;
 let seed = 11;
 const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
@@ -37,15 +37,15 @@ function buildTree(atlas) {
 
   // needle texture for the cone
   const needles = canvasTex(512, 512, (g, w, h) => {
-    g.fillStyle = '#145c45'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#c8a97a'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 2600; i++) {
       const x = rnd() * w, y = rnd() * h;
-      g.strokeStyle = ['#0b3b29', '#1f7a55', '#2b8a60', '#0f4a34'][i % 4]; g.lineWidth = 2;
+      g.strokeStyle = ['#9c7f55', '#e6d3b3', '#e6d3b3', '#8c6f47'][i % 4]; g.lineWidth = 2;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x - 5, y + 9); g.moveTo(x, y); g.lineTo(x + 5, y + 9); g.stroke();
     }
   });
   needles.wrapS = needles.wrapT = THREE.RepeatWrapping; needles.repeat.set(3, 3);
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(BR, H, 48, 1, false), new THREE.MeshStandardMaterial({ map: needles, roughness: .9 }));
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(BR, H, 48, 1, false), new THREE.MeshStandardMaterial({ color: 0xc8a97a, roughness: .85 }));
   cone.position.y = base + H / 2; tree.add(cone);
 
   // trunk/base disc and soft shadow
@@ -53,11 +53,11 @@ function buildTree(atlas) {
     map: canvasTex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,.95)'); r.addColorStop(.7, 'rgba(220,240,235,.7)'); r.addColorStop(1, 'rgba(220,240,235,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }),
     transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; tree.add(shadow);
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.03, .035, base, 16), new THREE.MeshStandardMaterial({ color: 0x6b3a1e }));
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.03, .035, base, 16), new THREE.MeshStandardMaterial({ color: 0x3a352c }));
   trunk.position.y = base / 2; tree.add(trunk);
 
   // candy-stripe spiral haul road wrapping the cone, with bulbs on its outer edge
-  const stripe = canvasTex(512, 32, (g, w, h) => { for (let i = 0; i < 32; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#d7263d'; g.fillRect(i * w / 32, 0, w / 32 + 1, h); } });
+  const stripe = canvasTex(512, 32, (g, w, h) => { for (let i = 0; i < 32; i++) { g.fillStyle = i % 2 ? '#121110' : '#f6b400'; g.fillRect(i * w / 32, 0, w / 32 + 1, h); } });
   stripe.wrapS = THREE.RepeatWrapping;
   const bulbs = [];
   const RW = .05, RT = .014, TURNS = 3.25, TH0 = 0.6, Y0 = .012, Y1 = base + H * .8;
@@ -74,10 +74,10 @@ function buildTree(atlas) {
     if (i % 9 === 4) { const m = road(u, 1.02); bulbs.push([m.x, m.y - RT / 2, m.z, 0.0055, 1]); }
   }
   const strip = (pos, uv, idx, mat) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); tree.add(m); };
-  strip(top, tuv, idxT, new THREE.MeshStandardMaterial({ color: 0xf7e9b8, roughness: .6, side: THREE.DoubleSide }));
+  strip(top, tuv, idxT, new THREE.MeshStandardMaterial({ color: 0x2a2620, roughness: .6, side: THREE.DoubleSide }));
   strip(side, suv, idxS, new THREE.MeshStandardMaterial({ map: stripe, roughness: .5, side: THREE.DoubleSide }));
   // fairy lights on the cone
-  for (let i = 0; i < 150; i++) {
+  for (let i = 0; i < 0; i++) {
     const y = base + 0.02 + rnd() * H * .9, r = rad(y) + 0.002, a = rnd() * Math.PI * 2;
     bulbs.push([Math.cos(a) * r, y, Math.sin(a) * r, 0.003, 0]);
   }
@@ -87,10 +87,10 @@ function buildTree(atlas) {
   tree.add(bulbMesh);
 
   // candy decals and shiny balls
-  const balls = [0xd7263d, 0xffd66b, 0x6fd3ff, 0xf1f1f1, 0xff9de0];
-  for (let i = 0; i < 60; i++) {
+  const balls = [0x121110, 0xf6b400, 0xf5efe4];
+  for (let i = 0; i < 18; i++) {
     const y = base + 0.04 + rnd() * H * .78, r = rad(y), a = rnd() * Math.PI * 2;
-    if (i % 3 === 0) {
+    if (true) {
       const b = new THREE.Mesh(new THREE.SphereGeometry(0.011, 14, 10), new THREE.MeshStandardMaterial({ color: balls[i % balls.length], roughness: .2, metalness: .3 }));
       b.position.set(Math.cos(a) * (r + .006), y, Math.sin(a) * (r + .006)); tree.add(b);
     } else {
@@ -107,7 +107,7 @@ function buildTree(atlas) {
   const sh = new THREE.Shape();
   for (let i = 0; i < 10; i++) { const rr = i % 2 ? .018 : .042, a = i / 10 * Math.PI * 2 + Math.PI / 2; (i ? sh.lineTo : sh.moveTo).call(sh, Math.cos(a) * rr, Math.sin(a) * rr); }
   const star = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .012, bevelEnabled: true, bevelSize: .003, bevelThickness: .003 }),
-    new THREE.MeshStandardMaterial({ color: GOLD, emissive: 0xffb000, emissiveIntensity: .8, metalness: .4, roughness: .3 }));
+    new THREE.MeshStandardMaterial({ color: GOLD, emissive: 0xf6b400, emissiveIntensity: .8, metalness: .4, roughness: .3 }));
   star.geometry.center(); star.position.y = base + H + 0.03; tree.add(star);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({
     map: canvasTex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,240,170,.9)'); r.addColorStop(1, 'rgba(255,214,107,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }),
@@ -115,7 +115,7 @@ function buildTree(atlas) {
   glow.scale.set(.16, .16, 1); glow.position.copy(star.position); tree.add(glow);
 
   // little wooden fence with a gap at the front
-  const pick = new THREE.MeshStandardMaterial({ color: 0xd4a062, roughness: .8 });
+  const pick = new THREE.MeshStandardMaterial({ color: 0xc8a97a, roughness: .8 });
   const fence = new THREE.Group();
   for (let i = 0; i < 44; i++) {
     const a = i / 44 * Math.PI * 2; 
@@ -130,20 +130,20 @@ function buildTree(atlas) {
 function buildTruck() {
   const t = new THREE.Group();
   const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, ...o });
-  const white = M(0xf4f4f2, { roughness: .35 }), red = M(0xb5332e), redD = M(0x8f2420), dark = M(0x262626, { roughness: .7 }), glass = M(0x1d3b55, { roughness: .1, metalness: .3 });
+  const white = M(0xf5efe4, { roughness: .35 }), red = M(0xf6b400), redD = M(0xb88400), dark = M(0x262626, { roughness: .7 }), glass = M(0x2a2620, { roughness: .1, metalness: .3 });
   const box = (w, h, d, mat, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); b.position.set(x, y, z); t.add(b); return b; };
   // chassis and tipper body
   box(.15, .012, .044, dark, 0, .026, 0);
   box(.1, .04, .054, red, -.024, .054, 0);
-  box(.102, .006, .056, M(0xd9473f), -.024, .077, 0);
+  box(.102, .006, .056, M(0xffd24a), -.024, .077, 0);
   for (const x of [-.06, -.037, -.014, .009]) box(.004, .036, .057, redD, x, .054, 0);
   // gift in the body
-  box(.02, .018, .02, M(0xd7263d), -.03, .089, 0); box(.022, .019, .005, M(0xffd66b), -.03, .089, 0); box(.005, .019, .022, M(0xffd66b), -.03, .089, 0);
+  box(.02, .018, .02, M(0xf6b400), -.03, .089, 0); box(.022, .019, .005, M(0xffd24a), -.03, .089, 0); box(.005, .019, .022, M(0xffd24a), -.03, .089, 0);
   // cab-over cab with roof deflector, windscreen, stripes, grille, lights, mirrors
   box(.042, .05, .056, white, .051, .057, 0);
-  const defl = box(.03, .012, .05, M(0xe4e4e0), .049, .088, 0); defl.rotation.z = -.25;
+  const defl = box(.03, .012, .05, M(0xe6d3b3), .049, .088, 0); defl.rotation.z = -.25;
   box(.002, .02, .046, glass, .073, .066, 0);
-  for (const z of [-.0285, .0285]) { box(.022, .016, .002, glass, .05, .066, z); box(.042, .004, .002, M(0xd7263d), .051, .049, z); box(.042, .002, .002, M(0x1d4e8f), .051, .045, z); }
+  for (const z of [-.0285, .0285]) { box(.022, .016, .002, glass, .05, .066, z); box(.042, .004, .002, M(0xf6b400), .051, .049, z); box(.042, .002, .002, M(0x121110), .051, .045, z); }
   box(.003, .016, .036, M(0x3a3a3a), .0735, .042, 0);
   box(.012, .008, .06, dark, .07, .028, 0);
   for (const z of [-.02, .02]) box(.003, .006, .01, new THREE.MeshBasicMaterial({ color: 0xfff3b0 }), .075, .036, z);
@@ -165,7 +165,7 @@ function buildTruck() {
 
 function buildChest() {
   const c = new THREE.Group();
-  const wood = new THREE.MeshStandardMaterial({ color: 0x8a4a22, roughness: .8 }), gold = new THREE.MeshStandardMaterial({ color: 0xe7b43a, metalness: .5, roughness: .35 });
+  const wood = new THREE.MeshStandardMaterial({ color: 0x8c6f47, roughness: .8 }), gold = new THREE.MeshStandardMaterial({ color: 0xf6b400, metalness: .5, roughness: .35 });
   const W = .15, D = .095, Hh = .07;
   const base = new THREE.Mesh(new THREE.BoxGeometry(W, Hh, D), wood); base.position.y = Hh / 2; c.add(base);
   for (const x of [-.045, .045]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.014, Hh + .002, D + .004), gold); b.position.set(x, Hh / 2, 0); c.add(b); }
@@ -178,7 +178,7 @@ function buildChest() {
   // the half cylinder is open downwards: close its flat side
   const cap = new THREE.Mesh(new THREE.PlaneGeometry(W, D), wood); cap.rotation.x = Math.PI / 2; cap.position.set(0, -.0005, D / 2); hinge.add(cap);
   for (const x of [-.045, .045]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(D / 2 + .002, D / 2 + .002, .014, 24, 1, false, 0, Math.PI), gold); b.rotation.z = Math.PI / 2; b.position.set(x, 0, D / 2); hinge.add(b); }
-  const light = new THREE.PointLight(0xffd66b, 0, .6); light.position.set(0, Hh + .04, 0); c.add(light);
+  const light = new THREE.PointLight(0xffd24a, 0, .6); light.position.set(0, Hh + .04, 0); c.add(light);
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(.09, .05, .35, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe89a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
   beam.position.y = Hh + .175; c.add(beam);
   return { chest: c, hinge, light, beam };
@@ -193,14 +193,14 @@ export async function createInviteScene() {
   const C = buildChest(); C.chest.position.set(0.37, 0, 0.27); C.chest.rotation.y = -0.5; root.add(C.chest);
 
   // falling snow over the card
-  const N = 220, pos = new Float32Array(N * 3);
+  const N = 70, pos = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { pos[i * 3] = rnd() - .5; pos[i * 3 + 1] = rnd() * 1.1; pos[i * 3 + 2] = (rnd() - .5) * 1.4; }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: .008, transparent: true, opacity: .9, depthWrite: false }));
+  const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xe6d3b3, size: .007, transparent: true, opacity: .6, depthWrite: false }));
   root.add(snow);
 
   // confetti pieces (reused)
-  const COLS = [0xd7263d, 0xf2b705, 0xffd66b, 0x6fd3ff, 0xff9de0, 0x9dff8a, 0xffffff];
+  const COLS = [0xf6b400, 0xf6b400, 0xffd24a, 0xc8a97a, 0xe6d3b3, 0xf5efe4, 0x121110];
   const conf = [];
   const cg = new THREE.PlaneGeometry(.012, .007);
   for (let i = 0; i < 160; i++) {

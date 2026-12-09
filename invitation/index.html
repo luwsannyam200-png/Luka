@@ -7,16 +7,16 @@
 <meta name="claude:search" content="Interactive New Year party invitation for a planning team. It opens with a QR code to scan, then a word puzzle where the letters of PLANNERS must be put in order after WE ARE. Solving it opens an augmented reality view where the printed card comes alive, with a 3D version also available, and a 2D scene that lights up a tall candy-decorated Christmas tree wrapped by a glowing candy-striped spiral road on which a T7H dump truck climbs up and down, and a magic chest that opens to reveal the invitation with confetti and falling paper.">
 <link rel="stylesheet" href="fonts.css">
 <style>
-/* VOICE occasion: warm, festive, a little playful for colleagues
+/* VOICE occasion: calm, minimal, festive for colleagues
    IDEA a winter night at the mine: the planners' tree wrapped by a spiral haul road, a T7H truck climbing it, a treasure chest holding the invitation
    PICTURE lit tree with orbiting yellow dump truck; chest beside it; QR ticket and letter-tile puzzle before it
-   COLOUR deep spruce night #0a2420, snow white, holly red #d7263d, truck yellow #f2b705
+   COLOUR company palette only: near-black #121110, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded (display) + Nunito (text), both with Cyrillic
    LAYOUT one screen per step; tree+chest side by side on laptop, stacked on phone */
-:root{color-scheme:dark;--bg:#0a2420;--bg2:#0f3a33;--ink:#f4f7f2;--mut:#b9cfc8;--red:#d7263d;--yel:#f2b705;--gold:#ffd66b;--snow:#eaf4f1}
+:root{color-scheme:dark;--bg:#121110;--bg2:#1c1a17;--ink:#f5efe4;--mut:#c8a97a;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#14463d 0%,var(--bg) 60%,#061512 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#221f1a 0%,var(--bg) 60%,#0a0908 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.disp{font-family:Unbounded,Nunito,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -27,38 +27,38 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .org{color:var(--mut);font-size:14px;font-weight:600;text-align:center}
 /* step 1: QR ticket */
-.ticket{width:min(420px,100%);background:var(--snow);color:#0b201c;border-radius:22px;padding:28px 26px 24px;text-align:center;position:relative;box-shadow:0 18px 0 -8px #06342d}
+.ticket{width:min(420px,100%);background:var(--snow);color:#121110;border-radius:22px;padding:28px 26px 24px;text-align:center;position:relative;box-shadow:0 18px 0 -8px #8c6f47}
 .ticket::before,.ticket::after{content:"";position:absolute;top:62%;width:26px;height:26px;border-radius:50%;background:var(--bg)}
 .ticket::before{left:-13px}.ticket::after{right:-13px}
-.ticket h1{font-size:clamp(24px,6vw,30px);color:var(--red)}
-.ticket .yr{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;color:#0f3a33;margin:6px 0 18px}
-#qr{width:min(260px,72vw);aspect-ratio:1;margin:0 auto;padding:12px;background:#fff;border-radius:14px;border:3px solid #0f3a33;display:grid;place-items:center}
+.ticket h1{font-size:clamp(24px,6vw,30px);color:#121110}
+.ticket .yr{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;color:#1c1a17;margin:6px 0 18px}
+#qr{width:min(260px,72vw);aspect-ratio:1;margin:0 auto;padding:12px;background:#fff;border-radius:14px;border:3px solid #1c1a17;display:grid;place-items:center}
 #qr svg{width:100%;height:100%;display:block}
 #qr p{font-size:13px;margin:0;overflow-wrap:anywhere}
-.ticket .ask{font-size:17px;font-weight:700;margin:22px 0 4px;border-top:2px dashed #9cb8b0;padding-top:18px}
-.ticket .org{color:#466a61}
+.ticket .ask{font-size:17px;font-weight:700;margin:22px 0 4px;border-top:2px dashed #c8a97a;padding-top:18px}
+.ticket .org{color:#8c6f47}
 .skip{margin-top:22px;background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;min-height:44px}
 /* step 2: puzzle */
 .pz{width:min(620px,100%);text-align:center}
 .pz .we{font-size:clamp(34px,9vw,64px);font-weight:800;color:var(--snow)}
 .slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1.4vw,10px);margin:20px 0 8px}
 .slot,.tile{aspect-ratio:1/1.15;border-radius:12px;display:grid;place-items:center;font:800 clamp(20px,5.4vw,34px) Unbounded,sans-serif;min-height:44px}
-.slot{border:2px dashed #4f8a7d;background:#0c2f29;color:var(--gold)}
-.slot.f{border-style:solid;border-color:var(--gold);background:#123f37}
-.slots.ok .slot{background:var(--gold);color:#3a2500;border-color:var(--gold);animation:pop .5s ease both}
+.slot{border:2px dashed #8c6f47;background:#1c1a17;color:var(--gold)}
+.slot.f{border-style:solid;border-color:var(--gold);background:#2a2620}
+.slots.ok .slot{background:var(--gold);color:#121110;border-color:var(--gold);animation:pop .5s ease both}
 .slots.ok .slot:nth-child(n){animation-delay:calc(var(--i)*60ms)}
 .slots.bad{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 @keyframes pop{50%{transform:translateY(-10px) scale(1.08)}}
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px;min-height:70px}
-.tile{width:clamp(46px,12vw,64px);border:0;background:linear-gradient(#ff4b5f,var(--red));color:#fff;box-shadow:0 5px 0 #8c1325;transition:transform .15s}
+.tile{width:clamp(46px,12vw,64px);border:0;background:var(--yel);color:#121110;box-shadow:0 5px 0 #b88400;transition:transform .15s}
 .tile:hover{transform:translateY(-3px)}
-.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #8c1325}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #b88400}
 .tile.used{visibility:hidden}
 .hint{margin-top:18px;color:var(--mut);min-height:52px}
-.hint.err{color:#ff8a98;font-weight:700}
+.hint.err{color:#f6b400;font-weight:700}
 .hint.good{color:var(--gold);font-weight:800}
-.reset{background:none;border:2px solid #4f8a7d;color:var(--snow);border-radius:999px;padding:8px 18px;min-height:44px}
+.reset{background:none;border:2px solid #8c6f47;color:var(--snow);border-radius:999px;padding:8px 18px;min-height:44px}
 /* step 3: tree scene */
 .scene-h{text-align:center;margin-bottom:8px}
 .scene-h h2{font-size:clamp(28px,6vw,46px)}
@@ -66,7 +66,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:clamp(8px,3vw,40px);width:min(1000px,100%)}
 .stage{position:relative;width:100%;max-width:560px;aspect-ratio:1/1.2;margin:0 auto}
 .stage>svg.tree{position:absolute;left:17%;width:66%;bottom:8%;z-index:2;overflow:visible}
-.ground{position:absolute;left:2%;right:2%;bottom:0;height:24%;border-radius:50%;background:radial-gradient(closest-side,#f4fbf8 0%,#cfe5df 70%,rgba(207,229,223,0) 100%);z-index:0}
+.ground{position:absolute;left:2%;right:2%;bottom:0;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(246,180,0,.22) 0%,rgba(200,169,122,.12) 60%,rgba(0,0,0,0) 100%);z-index:0}
 .truck{position:absolute;left:0;top:0;width:12%;z-index:1;will-change:transform;transform-origin:50% 93%}
 .truck svg{display:block;width:100%;overflow:visible}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
@@ -87,21 +87,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .open .beams{opacity:1;transform:none}
 .chest:not(.open){animation:wob 2.4s ease-in-out infinite}
 @keyframes wob{0%,80%,100%{transform:none}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
-.cta{background:var(--yel);color:#2b1d00;border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:44px;box-shadow:0 4px 0 #9a7300}
+.cta{background:var(--yel);color:#121110;border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:44px;box-shadow:0 4px 0 #8a6500}
 /* letter */
 .letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:16px;background:rgba(4,18,15,.55)}
 .letter.on{display:grid}
-.card{width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--snow);color:#10241f;border-radius:20px;padding:clamp(22px,5vw,36px);text-align:center;border:6px solid var(--red);outline:2px dashed var(--gold);outline-offset:-14px;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
+.card{width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--snow);color:#121110;border-radius:20px;padding:clamp(22px,5vw,36px);text-align:center;border:6px solid var(--red);outline:2px dashed var(--gold);outline-offset:-14px;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes rise{from{transform:translateY(40vh) scale(.3);opacity:0}}
-.card h2{font-size:clamp(24px,6vw,32px);color:var(--red)}
+.card h2{font-size:clamp(24px,6vw,32px);color:#121110}
 .card .msg{font-size:17px;margin:16px 0 18px}
-.card .msg b{color:#0f3a33}
-.date{display:inline-grid;grid-auto-flow:column;gap:10px;align-items:center;background:#0f3a33;color:#fff;border-radius:14px;padding:10px 18px}
+.card .msg b{color:#1c1a17}
+.date{display:inline-grid;grid-auto-flow:column;gap:10px;align-items:center;background:#1c1a17;color:#fff;border-radius:14px;padding:10px 18px}
 .date .d{font:800 clamp(28px,8vw,40px) Unbounded,sans-serif;color:var(--gold);white-space:nowrap}
 .date .l{font-size:14px;text-align:left;line-height:1.3}
-.card .sign{margin:18px 0 0;font-weight:800;color:#0f3a33}
+.card .sign{margin:18px 0 0;font-weight:800;color:#1c1a17}
 .card .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-.ghost{background:none;border:2px solid #0f3a33;color:#0f3a33;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.ghost{background:none;border:2px solid #1c1a17;color:#1c1a17;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
 @media(max-width:700px){.scene{grid-template-columns:minmax(0,1fr)}.chestbox{padding-bottom:0}.chest{width:min(190px,60vw)}}
 @media(prefers-reduced-motion:reduce){.wheel,.chest:not(.open),.lit .bulb{animation:none}}
 </style>
@@ -147,15 +147,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
         <svg viewBox="0 0 220 190">
           <g class="beams"><path d="M50 92 L10 0 L80 0 Z M90 92 L95 0 L135 0 Z M130 92 L170 0 L215 10 Z" fill="#ffe89a" opacity=".55"/></g>
           <ellipse cx="110" cy="182" rx="98" ry="7" fill="#000" opacity=".25"/>
-          <rect x="20" y="92" width="180" height="86" rx="8" fill="#8a4a22"/><rect x="20" y="92" width="180" height="14" fill="#6b3818"/>
-          <rect x="20" y="130" width="180" height="4" fill="#6b3818"/><rect x="20" y="154" width="180" height="4" fill="#6b3818"/>
-          <rect x="36" y="92" width="16" height="86" fill="#e7b43a"/><rect x="168" y="92" width="16" height="86" fill="#e7b43a"/><rect x="36" y="92" width="5" height="86" fill="#ffd66b"/><rect x="168" y="92" width="5" height="86" fill="#ffd66b"/>
+          <rect x="20" y="92" width="180" height="86" rx="8" fill="#8c6f47"/><rect x="20" y="92" width="180" height="14" fill="#6b5434"/>
+          <rect x="20" y="130" width="180" height="4" fill="#6b5434"/><rect x="20" y="154" width="180" height="4" fill="#6b5434"/>
+          <rect x="36" y="92" width="16" height="86" fill="#f6b400"/><rect x="168" y="92" width="16" height="86" fill="#f6b400"/><rect x="36" y="92" width="5" height="86" fill="#ffd24a"/><rect x="168" y="92" width="5" height="86" fill="#ffd24a"/>
           <g class="lid">
-            <path d="M14 94 L14 64 Q110 18 206 64 L206 94 Z" fill="#9c5528"/><path d="M14 64 Q110 18 206 64 L206 72 Q110 28 14 72 Z" fill="#b8693a"/>
-            <path d="M36 94 L36 54 Q44 50 52 47 L52 94 Z M168 94 L168 47 Q176 50 184 54 L184 94Z" fill="#e7b43a"/>
-            <rect x="10" y="88" width="200" height="8" rx="3" fill="#e7b43a"/>
+            <path d="M14 94 L14 64 Q110 18 206 64 L206 94 Z" fill="#9c7f55"/><path d="M14 64 Q110 18 206 64 L206 72 Q110 28 14 72 Z" fill="#c8a97a"/>
+            <path d="M36 94 L36 54 Q44 50 52 47 L52 94 Z M168 94 L168 47 Q176 50 184 54 L184 94Z" fill="#f6b400"/>
+            <rect x="10" y="88" width="200" height="8" rx="3" fill="#f6b400"/>
           </g>
-          <rect x="96" y="96" width="28" height="32" rx="5" fill="#ffd66b" stroke="#9a7300" stroke-width="2"/><circle cx="110" cy="109" r="4" fill="#5a3a00"/><rect x="108" y="111" width="4" height="9" fill="#5a3a00"/>
+          <rect x="96" y="96" width="28" height="32" rx="5" fill="#ffd24a" stroke="#8a6500" stroke-width="2"/><circle cx="110" cy="109" r="4" fill="#121110"/><rect x="108" y="111" width="4" height="9" fill="#121110"/>
         </svg>
       </button>
       <button class="cta" id="openBtn">Шидэт авдрыг нээх</button>
@@ -297,10 +297,10 @@ const sc = $('snow'), sx = sc.getContext('2d');
 const fc = $('fx'), fx = fc.getContext('2d');
 function size(){ const d = devicePixelRatio || 1; for (const [c,x] of [[sc,sx],[fc,fx]]) { c.width = innerWidth*d; c.height = innerHeight*d; x.setTransform(d,0,0,d,0,0); } }
 const ro = new ResizeObserver(size); ro.observe(document.body); size();
-const flakes = Array.from({length: reduce ? 30 : 110}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
+const flakes = Array.from({length: reduce ? 15 : 45}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
 
 /* ---------- confetti ---------- */
-const COL = ['#d7263d','#f2b705','#ffd66b','#6fd3ff','#ff9de0','#9dff8a','#ffffff','#1e7a5a'];
+const COL = ['#f6b400','#f6b400','#ffd24a','#c8a97a','#e6d3b3','#f5efe4','#121110'];
 let parts = [], rainUntil = 0;
 function piece(x, y, vx, vy, kind){
   return {x, y, vx, vy, kind, a: Math.random()*6, va: (Math.random()-.5)*.3, w: 6 + Math.random()*6, h: kind === 'rib' ? 26 + Math.random()*20 : 4 + Math.random()*6, c: COL[Math.random()*COL.length|0], ph: Math.random()*6, life: 0};
@@ -321,7 +321,7 @@ function rain(ms){ rainUntil = performance.now() + (reduce ? ms/3 : ms); }
 
 function frame(now){
   const W = innerWidth, H = innerHeight;
-  sx.clearRect(0,0,W,H); sx.fillStyle = 'rgba(255,255,255,.85)';
+  sx.clearRect(0,0,W,H); sx.fillStyle = 'rgba(230,211,179,.55)';
   for (const f of flakes) {
     f.y += f.v / H * 2.2; f.p += .01; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
     sx.beginPath(); sx.arc((f.x*W + Math.sin(f.p)*12), f.y*H, f.r, 0, 7); sx.fill();
