@@ -200,6 +200,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </div>
 
 <canvas id="fx"></canvas>
+<script src="stats.js"></script>
 <script src="qrcode.js"></script>
 <script src="tree-art.js"></script>
 <script>
@@ -315,7 +316,7 @@ function snapIn(){
   pos.x = t.x; pos.y = t.y; pos.rot = 0; setPc();
   setTimeout(() => {
     pc.classList.remove('fly'); pc.classList.add('done');
-    hint('WE ARE PLANNERS! Сайн байна. Одоо урилгын картаа бэлдээрэй…', 'good'); $('s2').classList.add('solved');
+    hint('WE ARE PLANNERS! Сайн байна. Одоо урилгын картаа бэлдээрэй…', 'good'); $('s2').classList.add('solved'); track('puzzle-solved');
     const r = hole.getBoundingClientRect();
     burst((r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight, 110);
     setTimeout(() => { window.envCam?.stop(); location.href = 'ar.html'; }, reduce ? 1800 : 2800);
@@ -393,7 +394,7 @@ drawTreeArt($('treeSvg'));
 /* ---------- chest + letter ---------- */
 function openChest(){
   const ch = $('chest');
-  if (!ch.classList.contains('open')) { ch.classList.add('open'); state.opened = true; }
+  if (!ch.classList.contains('open')) { ch.classList.add('open'); state.opened = true; track('letter-opened'); }
   const r = ch.getBoundingClientRect();
   burst((r.left + r.width/2) / innerWidth, (r.top + r.height*.4) / innerHeight, 120);
   const cd = $('letter').querySelector('.card');

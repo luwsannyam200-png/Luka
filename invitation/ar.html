@@ -91,6 +91,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </div>
 <canvas id="fx"></canvas>
 
+<script src="stats.js"></script>
 <script src="tree-art.js"></script>
 <script type="module">
 import * as THREE from 'three';
@@ -115,6 +116,7 @@ function lights(scene) {
 /* ---------- open chest ---------- */
 function openChest() {
   if (!inv) return;
+  if (!inv.opened) track('letter-opened');
   inv.open();
   $('openBtn').hidden = true;
   $('hint').textContent = 'Шидэт авдар нээгдлээ!';
@@ -151,7 +153,7 @@ $('cam').onclick = async () => {
     anchor.onTargetFound = () => { found = true; $('to3d').hidden = true; $('aim').hidden = true; $('hint').textContent = inv.opened ? 'Урилгын карт олдлоо!' : 'Шидэт авдар дээр дарж нээгээрэй'; if (!inv.opened) $('openBtn').hidden = false; };
     anchor.onTargetLost = () => { $('aim').hidden = false; $('hint').textContent = 'Камераа урилгын картанд чиглүүлээрэй'; };
     await mind.start();
-    started = true;
+    started = true; track('ar-camera');
     setTimeout(() => { if (!found) { $('hint').textContent = 'Гэрэлтэй газар, картаа бүтнээр нь харуулаарай'; $('to3d').hidden = false; } }, 10000);
     $('start').hidden = true; $('hud').hidden = false; $('aim').hidden = false;
     tapToOpen($('app'));
@@ -174,7 +176,7 @@ $('nocam').onclick = async () => {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     inv = await createInviteScene();
   } catch (e) { console.error(e); location.href = 'index.html#tree'; return; }
-  started = true;
+  started = true; track('ar-3d');
   $('start').hidden = true;
   renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
   $('view').append(renderer.domElement);
