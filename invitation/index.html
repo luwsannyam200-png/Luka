@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Төлөвлөгчдийн шинэ жилийн урилга</title>
-<meta name="claude:search" content="Interactive New Year party invitation for a planning team. It opens with a QR code to scan, then a word puzzle where the letters of PLANNERS must be put in order after WE ARE. Solving it opens an augmented reality view where the printed card comes alive, with a 3D version also available, and a 2D scene that lights up a tall candy-decorated Christmas tree wrapped by a glowing candy-striped spiral road on which a T7H dump truck climbs up and down, and a magic chest that opens to reveal the invitation with confetti and falling paper.">
+<meta name="claude:search" content="Interactive New Year party invitation for a planning team. It opens with a QR code to scan, then a jigsaw puzzle where pieces of the word PLANNERS are dragged into place after WE ARE. Solving it opens an augmented reality view where the printed card comes alive, with a 3D version also available, and a 2D scene that lights up a tall candy-decorated Christmas tree wrapped by a glowing candy-striped spiral road on which a T7H dump truck climbs up and down, and a magic chest that opens to reveal the invitation with confetti and falling paper.">
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE occasion: calm, minimal, festive for colleagues
    IDEA a winter night at the mine: the planners' tree wrapped by a spiral haul road, a T7H truck climbing it, a treasure chest holding the invitation
-   PICTURE lit tree with orbiting yellow dump truck; chest beside it; QR ticket and letter-tile puzzle before it
+   PICTURE lit tree with orbiting yellow dump truck; chest beside it; QR ticket and a jigsaw of the word PLANNERS before it
    COLOUR company palette only: near-black #121110, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded (display) + Nunito (text), both with Cyrillic
    LAYOUT one screen per step; tree+chest side by side on laptop, stacked on phone */
@@ -41,20 +41,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 /* step 2: puzzle */
 .pz{width:min(620px,100%);text-align:center}
 .pz .we{font-size:clamp(34px,9vw,64px);font-weight:800;color:var(--snow)}
-.slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1.4vw,10px);margin:20px 0 8px}
-.slot,.tile{aspect-ratio:1/1.15;border-radius:12px;display:grid;place-items:center;font:800 clamp(20px,5.4vw,34px) Unbounded,sans-serif;min-height:44px}
-.slot{border:2px dashed #8c6f47;background:#1c1a17;color:var(--gold)}
-.slot.f{border-style:solid;border-color:var(--gold);background:#2a2620}
-.slots.ok .slot{background:var(--gold);color:#121110;border-color:var(--gold);animation:pop .5s ease both}
-.slots.ok .slot:nth-child(n){animation-delay:calc(var(--i)*60ms)}
-.slots.bad{animation:shake .45s}
-@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
-@keyframes pop{50%{transform:translateY(-10px) scale(1.08)}}
-.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px;min-height:70px}
-.tile{width:clamp(46px,12vw,64px);border:0;background:var(--yel);color:#121110;box-shadow:0 5px 0 #b88400;transition:transform .15s}
-.tile:hover{transform:translateY(-3px)}
-.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #b88400}
-.tile.used{visibility:hidden}
+.jig{position:relative;width:100%;margin:22px 0 4px;touch-action:none;user-select:none;-webkit-user-select:none}
+.jig .board{position:absolute;left:0;top:0;border:2px dashed #8c6f47;border-radius:6px}
+.jig .ghost{position:absolute;left:0;top:0;opacity:.13}
+.jig .tray{position:absolute;left:0;right:0;border-radius:16px;background:#1c1a17}
+.piece{position:absolute;left:0;top:0;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));transition:filter .2s}
+.piece.drag{cursor:grabbing;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6))}
+.piece.placed{cursor:default;filter:none;pointer-events:none}
+.jig.done .board{border-color:var(--gold);box-shadow:0 0 0 4px rgba(246,180,0,.25),0 0 40px rgba(246,180,0,.35)}
+.jig.done .piece{animation:pop .5s ease both}
+@keyframes pop{50%{transform:translateY(-6px)}}
 .hint{margin-top:18px;color:var(--mut);min-height:52px}
 .hint.err{color:#f6b400;font-weight:700}
 .hint.good{color:var(--gold);font-weight:800}
@@ -124,9 +120,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="pz">
     <p class="org">Зөвхөн төлөвлөгчид нэвтэрнэ</p>
     <h1 class="we">WE ARE</h1>
-    <div class="slots" id="slots"></div>
-    <div class="tiles" id="tiles"></div>
-    <p class="hint" id="hint">Үсгүүдийг дарж зөв дараалалд нь оруулаад урилгаа нээнэ үү.</p>
+    <div class="jig" id="jig" aria-label="PLANNERS пазл"></div>
+    <p class="hint" id="hint">Пазлын хэсгүүдийг чирж байранд нь тавиад PLANNERS үгийг эвлүүлээрэй.</p>
     <button class="reset" id="reset">Дахин эхлэх</button>
   </div>
 </section>
@@ -180,7 +175,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 {
 // After sharing the page, put its link here so the printed QR always points to it.
 const SHARE_URL = 'https://luwsannyam200-png.github.io/Luka/invitation/';
-const WORD = 'PLANNERS';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
 let state = {step: 1, opened: false};
@@ -209,43 +203,119 @@ function makeQR(){
 }
 $('skip').onclick = () => { location.hash = 'planners'; };
 
-/* ---------- puzzle ---------- */
-let picked = [];
-const letters = (() => { let a; do { a = WORD.split('').map((c,i)=>({c,i})).sort(()=>Math.random()-.5); } while (a.map(x=>x.c).join('') === WORD); return a; })();
-function buildPuzzle(){
-  $('slots').innerHTML = WORD.split('').map((_,i)=>`<button class="slot" style="--i:${i}" data-s="${i}" aria-label="Нүд ${i+1}"></button>`).join('');
-  $('tiles').innerHTML = letters.map((x,k)=>`<button class="tile" data-k="${k}">${x.c}</button>`).join('');
-  picked = []; paint();
-}
-function paint(){
-  document.querySelectorAll('.slot').forEach((s,i)=>{ const k = picked[i]; s.textContent = k == null ? '' : letters[k].c; s.classList.toggle('f', k != null); });
-  document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('used', picked.includes(+t.dataset.k)));
-}
-$('tiles').addEventListener('click', e => {
-  const t = e.target.closest('.tile'); if (!t || picked.length >= WORD.length) return;
-  picked.push(+t.dataset.k); paint(); hint('Үсгүүдийг дарж зөв дараалалд нь оруулаад урилгаа нээнэ үү.', '');
-  if (picked.length === WORD.length) check();
-});
-$('slots').addEventListener('click', e => {
-  const s = e.target.closest('.slot'); if (!s) return;
-  const i = +s.dataset.s; if (picked[i] == null || $('slots').classList.contains('ok')) return;
-  picked.splice(i, 1); paint();
-});
-$('reset').onclick = () => { picked = []; $('slots').classList.remove('bad','ok'); paint(); };
+/* ---------- jigsaw puzzle of the whole word ---------- */
+const COLS = 4, ROWS = 2, IW = 1000, IH = 300, PW = IW / COLS, PH = IH / ROWS, TAB = 34, PAD = 40, TRAY = 380;
+let wordImg = null, pieces = [], solved = false, S = 1, zTop = 10;
+const jig = $('jig');
 function hint(t, c){ const h = $('hint'); h.textContent = t; h.className = 'hint ' + c; }
-function check(){
-  const word = picked.map(k=>letters[k].c).join('');
-  const sl = $('slots');
-  if (word === WORD) {
-    sl.classList.add('ok'); hint('WE ARE PLANNERS! Урилга нээгдэж байна…', 'good');
-    burst(0.5, 0.55, 90);
-    setTimeout(() => { location.href = 'ar.html'; }, 1800);
-  } else {
-    sl.classList.remove('bad'); void sl.offsetWidth; sl.classList.add('bad');
-    hint('Буруу байна. Жинхэнэ төлөвлөгч зөв дарааллыг олно, дахин оролдоорой!', 'err');
-    setTimeout(() => { picked = []; paint(); }, 700);
-  }
+async function makeWordImage(){
+  try { await document.fonts.load('800 150px Unbounded'); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = IW; c.height = IH; const g = c.getContext('2d');
+  g.fillStyle = '#121110'; g.fillRect(0, 0, IW, IH);
+  g.save(); g.globalAlpha = .1; g.fillStyle = '#c8a97a';
+  for (let x = -IH; x < IW; x += 46) { g.beginPath(); g.moveTo(x, IH); g.lineTo(x + 22, IH); g.lineTo(x + 22 + IH, 0); g.lineTo(x + IH, 0); g.fill(); }
+  g.restore();
+  g.fillStyle = '#f6b400'; g.fillRect(0, 0, IW, 14); g.fillRect(0, IH - 14, IW, 14);
+  for (let x = 0; x < IW; x += 40) { g.fillStyle = '#121110'; g.fillRect(x, 0, 20, 14); g.fillRect(x + 20, IH - 14, 20, 14); }
+  g.font = '800 150px Unbounded, Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let size = 150; while (g.measureText('PLANNERS').width > IW - 70 && size > 60) { size -= 6; g.font = `800 ${size}px Unbounded, Nunito, sans-serif`; }
+  g.fillStyle = '#000'; g.fillText('PLANNERS', IW / 2 + 6, IH / 2 + 10);
+  g.fillStyle = '#f6b400'; g.fillText('PLANNERS', IW / 2, IH / 2 + 4);
+  g.font = '700 26px Nunito, sans-serif'; g.fillStyle = '#c8a97a'; g.fillText('Тээврийн төлөвлөлт, засварын алба', IW / 2, IH - 42);
+  g.fillText('2027', IW / 2, 44);
+  return c;
 }
+// one edge of a piece with a tab of sign sg (+1 out, -1 in, 0 flat), drawn from a along d with outward normal n
+function edge(g, ax, ay, dx, dy, nx, ny, L, sg){
+  const P = (u, v) => [ax + dx * u + nx * v, ay + dy * u + ny * v];
+  if (!sg) { g.lineTo(...P(L, 0)); return; }
+  const m = L / 2, t = TAB * sg;
+  g.lineTo(...P(m - TAB * .5, 0));
+  g.bezierCurveTo(...P(m - TAB * .2, t * .35), ...P(m - TAB * 1.05, t), ...P(m, t));
+  g.bezierCurveTo(...P(m + TAB * 1.05, t), ...P(m + TAB * .2, t * .35), ...P(m + TAB * .5, 0));
+  g.lineTo(...P(L, 0));
+}
+function buildPuzzle(){
+  if (pieces.length) return;
+  (async () => {
+    wordImg = await makeWordImage();
+    const h = [], v = [];
+    for (let r = 0; r <= ROWS; r++) { h[r] = []; v[r] = []; for (let c = 0; c <= COLS; c++) { h[r][c] = Math.random() < .5 ? 1 : -1; v[r][c] = Math.random() < .5 ? 1 : -1; } }
+    jig.innerHTML = '<div class="board"></div><div class="tray"></div>';
+    const ghost = document.createElement('canvas'); ghost.className = 'ghost'; ghost.width = IW; ghost.height = IH; ghost.getContext('2d').drawImage(wordImg, 0, 0); jig.append(ghost);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const cv = document.createElement('canvas'); cv.className = 'piece'; cv.width = PW + 2 * PAD; cv.height = PH + 2 * PAD;
+      const g = cv.getContext('2d');
+      const sides = [r ? -h[r][c] : 0, c < COLS - 1 ? v[r][c + 1] : 0, r < ROWS - 1 ? h[r + 1][c] : 0, c ? -v[r][c] : 0];
+      g.beginPath(); g.moveTo(PAD, PAD);
+      edge(g, PAD, PAD, 1, 0, 0, -1, PW, sides[0]);
+      edge(g, PAD + PW, PAD, 0, 1, 1, 0, PH, sides[1]);
+      edge(g, PAD + PW, PAD + PH, -1, 0, 0, 1, PW, sides[2]);
+      edge(g, PAD, PAD + PH, 0, -1, -1, 0, PH, sides[3]);
+      g.closePath(); g.save(); g.clip(); g.drawImage(wordImg, PAD - c * PW, PAD - r * PH); g.restore();
+      g.lineWidth = 3; g.strokeStyle = 'rgba(200,169,122,.9)'; g.stroke();
+      const p = { el: cv, c, r, x: 0, y: 0, placed: false };
+      cv.setAttribute('aria-label', `Пазлын хэсэг ${r * COLS + c + 1}`);
+      drag(p); pieces.push(p); jig.append(cv);
+    }
+    scatter(); layout();
+    const jro = new ResizeObserver(layout); jro.observe(jig);
+  })();
+}
+function scatter(){
+  const spots = pieces.map((_, i) => i).sort(() => Math.random() - .5);
+  pieces.forEach((p, i) => {
+    const k = spots[i], col = k % COLS, row = (k / COLS) | 0;
+    p.x = col * PW + (Math.random() - .5) * 30; p.y = IH + 50 + row * (TRAY / 2 - 10) + Math.random() * 20; p.placed = false;
+    p.el.classList.remove('placed');
+  });
+  solved = false; jig.classList.remove('done');
+}
+function layout(){
+  S = jig.clientWidth / IW;
+  jig.style.height = ((IH + TRAY) * S) + 'px';
+  const b = jig.querySelector('.board'), t = jig.querySelector('.tray'), gh = jig.querySelector('.ghost');
+  if (!b) return;
+  for (const el of [b, gh]) { el.style.width = IW * S + 'px'; el.style.height = IH * S + 'px'; }
+  t.style.top = (IH + 24) * S + 'px'; t.style.height = (TRAY - 24) * S + 'px';
+  for (const p of pieces) place(p);
+}
+function place(p){
+  p.el.style.width = (PW + 2 * PAD) * S + 'px';
+  p.el.style.transform = `translate(${((p.x - PAD) * S).toFixed(1)}px,${((p.y - PAD) * S).toFixed(1)}px)`;
+}
+function drag(p){
+  let st = null;
+  p.el.addEventListener('pointerdown', e => {
+    if (p.placed || solved) return;
+    st = { x: e.clientX, y: e.clientY, px: p.x, py: p.y }; p.el.setPointerCapture(e.pointerId);
+    p.el.classList.add('drag'); p.el.style.zIndex = ++zTop; e.preventDefault();
+  });
+  p.el.addEventListener('pointermove', e => {
+    if (!st) return;
+    p.x = Math.max(-PW * .3, Math.min(IW - PW * .7, st.px + (e.clientX - st.x) / S));
+    p.y = Math.max(-PH * .3, Math.min(IH + TRAY - PH * .7, st.py + (e.clientY - st.y) / S));
+    place(p);
+  });
+  const end = () => {
+    if (!st) return; st = null; p.el.classList.remove('drag');
+    const tx = p.c * PW, ty = p.r * PH;
+    if (Math.hypot(p.x - tx, p.y - ty) < 70) {
+      p.x = tx; p.y = ty; p.placed = true; p.el.classList.add('placed'); p.el.style.zIndex = 1; place(p);
+      const left = pieces.filter(q => !q.placed).length;
+      if (left) hint(`Сайн байна! Үлдсэн ${left} хэсэг.`, ''); else success();
+    }
+  };
+  p.el.addEventListener('pointerup', end); p.el.addEventListener('pointercancel', end);
+}
+function success(){
+  solved = true; jig.classList.add('done');
+  hint('WE ARE PLANNERS! Урилга нээгдэж байна…', 'good');
+  const r = jig.getBoundingClientRect();
+  burst((r.left + r.width / 2) / innerWidth, (r.top + IH * S / 2) / innerHeight, 90);
+  setTimeout(() => { location.href = 'ar.html'; }, 1900);
+}
+$('reset').onclick = () => { if (pieces.length) { scatter(); for (const p of pieces) place(p); hint('Пазлын хэсгүүдийг чирж байранд нь тавиад PLANNERS үгийг эвлүүлээрэй.', ''); } };
 
 /* ---------- tree ---------- */
 drawTreeArt($('tree'));

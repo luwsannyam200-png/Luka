@@ -14,38 +14,22 @@ function canvasTex(w, h, draw) {
   return t;
 }
 
-// Draw the 2D decoration symbols (same as on the card) into one texture atlas.
-async function makeAtlas() {
-  const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  window.drawTreeArt(tmp);
-  const defs = tmp.querySelector('defs').outerHTML;
-  const syms = [['santa', 0, 0], ['ginger', 0, 2], ['cookie', 0, 0], ['donut', 0, 0], ['lolly', 0, -3], ['gift', 0, 0], ['mstar', 0, 0], ['cane', -5, -8]];
-  const cell = 128, sc = 5;
-  const uses = syms.map(([id, dx, dy], i) => `<use href="#${id}" transform="translate(${i * cell + cell / 2 + dx * sc} ${cell / 2 + dy * sc}) scale(${sc})"/>`).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${cell * syms.length}" height="${cell}">${defs}${uses}</svg>`;
-  const img = new Image();
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  await img.decode();
-  const tex = canvasTex(cell * syms.length, cell, (g) => g.drawImage(img, 0, 0));
-  return { tex, n: syms.length };
-}
-
-function buildTree(atlas) {
+function buildTree() {
   const tree = new THREE.Group();
   const H = 0.74, BR = 0.17, base = 0.03;
   const rad = (y) => BR * (1 - (y - base) / H);
 
   // needle texture for the cone
   const needles = canvasTex(512, 512, (g, w, h) => {
-    g.fillStyle = '#c8a97a'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#145c45'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 2600; i++) {
       const x = rnd() * w, y = rnd() * h;
-      g.strokeStyle = ['#9c7f55', '#e6d3b3', '#e6d3b3', '#8c6f47'][i % 4]; g.lineWidth = 2;
+      g.strokeStyle = ['#0b3b29', '#1f7a55', '#2b8a60', '#0f4a34'][i % 4]; g.lineWidth = 2;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x - 5, y + 9); g.moveTo(x, y); g.lineTo(x + 5, y + 9); g.stroke();
     }
   });
   needles.wrapS = needles.wrapT = THREE.RepeatWrapping; needles.repeat.set(3, 3);
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(BR, H, 48, 1, false), new THREE.MeshStandardMaterial({ color: 0xc8a97a, roughness: .85 }));
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(BR, H, 48, 1, false), new THREE.MeshStandardMaterial({ map: needles, roughness: .9 }));
   cone.position.y = base + H / 2; tree.add(cone);
 
   // trunk/base disc and soft shadow
@@ -77,7 +61,7 @@ function buildTree(atlas) {
   strip(top, tuv, idxT, new THREE.MeshStandardMaterial({ color: 0x2a2620, roughness: .6, side: THREE.DoubleSide }));
   strip(side, suv, idxS, new THREE.MeshStandardMaterial({ map: stripe, roughness: .5, side: THREE.DoubleSide }));
   // fairy lights on the cone
-  for (let i = 0; i < 0; i++) {
+  for (let i = 0; i < 150; i++) {
     const y = base + 0.02 + rnd() * H * .9, r = rad(y) + 0.002, a = rnd() * Math.PI * 2;
     bulbs.push([Math.cos(a) * r, y, Math.sin(a) * r, 0.003, 0]);
   }
@@ -86,21 +70,12 @@ function buildTree(atlas) {
   bulbs.forEach(([x, y, z, s], i) => { m.makeScale(s, s, s); m.setPosition(x, y, z); bulbMesh.setMatrixAt(i, m); });
   tree.add(bulbMesh);
 
-  // candy decals and shiny balls
+  // plain baubles in the company colours
   const balls = [0x121110, 0xf6b400, 0xf5efe4];
   for (let i = 0; i < 18; i++) {
     const y = base + 0.04 + rnd() * H * .78, r = rad(y), a = rnd() * Math.PI * 2;
-    if (true) {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.011, 14, 10), new THREE.MeshStandardMaterial({ color: balls[i % balls.length], roughness: .2, metalness: .3 }));
-      b.position.set(Math.cos(a) * (r + .006), y, Math.sin(a) * (r + .006)); tree.add(b);
-    } else {
-      const k = (rnd() * atlas.n) | 0, s = 0.042;
-      const g = new THREE.PlaneGeometry(s, s);
-      const uv = g.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setX(j, (k + uv.getX(j)) / atlas.n);
-      const d = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: atlas.tex, transparent: true, alphaTest: .3, side: THREE.DoubleSide }));
-      d.position.set(Math.cos(a) * (r + .004), y, Math.sin(a) * (r + .004));
-      d.lookAt(Math.cos(a) * 2, y + 2 * BR / H * 0.4, Math.sin(a) * 2); tree.add(d);
-    }
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.011, 14, 10), new THREE.MeshStandardMaterial({ color: balls[i % balls.length], roughness: .2, metalness: .3 }));
+    b.position.set(Math.cos(a) * (r + .006), y, Math.sin(a) * (r + .006)); tree.add(b);
   }
 
   // star on top
@@ -186,8 +161,7 @@ function buildChest() {
 
 export async function createInviteScene() {
   const root = new THREE.Group();
-  const atlas = await makeAtlas();
-  const T = buildTree(atlas);
+  const T = buildTree();
   T.tree.position.set(0, 0, 0.19); root.add(T.tree);
   const R = buildTruck(); R.truck.scale.setScalar(.62); T.tree.add(R.truck);
   const C = buildChest(); C.chest.position.set(0.37, 0, 0.27); C.chest.rotation.y = -0.5; root.add(C.chest);
