@@ -9,12 +9,12 @@
 <style>
 /* VOICE festive, playful; IDEA the printed card comes alive on the table
    PICTURE the live camera (or 3D table view) with the tree, truck and chest
-   COLOUR company palette only: near-black #121110, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
+   COLOUR green winter night #0a2420 background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded + Nunito; LAYOUT full-screen view, one hint bar at the bottom, one start sheet */
-:root{color-scheme:dark;--bg:#121110;--ink:#f5efe4;--mut:#c8a97a;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
+:root{color-scheme:dark;--bg:#0a2420;--ink:#f5efe4;--mut:#c8a97a;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:radial-gradient(120% 80% at 50% 0%,#221f1a 0%,var(--bg) 60%,#0a0908 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+body{background:radial-gradient(120% 80% at 50% 0%,#14463d 0%,var(--bg) 60%,#061512 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
 h1,h2{font-family:Unbounded,Nunito,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -157,12 +157,12 @@ $('nocam').onclick = async () => {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   $('view').append(renderer.domElement);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x121110);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b2b26);
   lights(scene);
   const tex = new THREE.TextureLoader().load('card.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1700 / 1200), new THREE.MeshStandardMaterial({ map: tex, roughness: .8 }));
   card.rotation.x = -Math.PI / 2; scene.add(card);
-  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x2a2620, roughness: .9 }));
+  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x5a3a24, roughness: .9 }));
   table.rotation.x = -Math.PI / 2; table.position.y = -.002; scene.add(table);
   scene.add(inv.root); window.inviteScene = inv;
   cam = new THREE.PerspectiveCamera(42, 1, .01, 20);
@@ -220,5 +220,6 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 </script>
+<script src="music.js"></script>
 </body>
 </html>

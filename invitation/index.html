@@ -10,13 +10,13 @@
 /* VOICE occasion: calm, minimal, festive for colleagues
    IDEA a winter night at the mine: the planners' tree wrapped by a spiral haul road, a T7H truck climbing it, a treasure chest holding the invitation
    PICTURE lit tree with orbiting yellow dump truck; chest beside it; QR ticket and a single PLANNERS jigsaw piece that fills the gap after WE ARE
-   COLOUR company palette only: near-black #121110, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
+   COLOUR green winter night #0a2420 background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded (display) + Nunito (text), both with Cyrillic
    LAYOUT one screen per step; tree+chest side by side on laptop, stacked on phone */
-:root{color-scheme:dark;--bg:#121110;--bg2:#1c1a17;--ink:#f5efe4;--mut:#c8a97a;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
+:root{color-scheme:dark;--bg:#0a2420;--bg2:#0f3a33;--ink:#f5efe4;--mut:#c8a97a;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#221f1a 0%,var(--bg) 60%,#0a0908 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#14463d 0%,var(--bg) 60%,#061512 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.disp{font-family:Unbounded,Nunito,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -119,7 +119,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <section class="step" id="s2" aria-label="Нууц үг">
   <div class="pz">
     <p class="org">Зөвхөн төлөвлөгчид нэвтэрнэ</p>
-    <div class="line"><h1 class="we">WE ARE</h1><div class="hole" id="hole"><svg viewBox="0 0 480 240" aria-hidden="true"><path id="holePath" fill="#0b0a09" stroke="#8c6f47" stroke-width="4" stroke-dasharray="14 10"/></svg></div></div>
+    <div class="line"><h1 class="we">WE ARE</h1><div class="hole" id="hole"><svg viewBox="0 0 480 240" aria-hidden="true"><path id="holePath" fill="#06201b" stroke="#c8a97a" stroke-width="4" stroke-dasharray="14 10"/></svg></div></div>
     <div class="arena" id="arena"></div>
     <div class="pc" id="pc" role="button" tabindex="0" aria-label="PLANNERS хэсгийг хоосон зайд нь оруулах">
       <svg viewBox="0 0 480 240" aria-hidden="true">
@@ -344,7 +344,7 @@ const sc = $('snow'), sx = sc.getContext('2d');
 const fc = $('fx'), fx = fc.getContext('2d');
 function size(){ const d = devicePixelRatio || 1; for (const [c,x] of [[sc,sx],[fc,fx]]) { c.width = innerWidth*d; c.height = innerHeight*d; x.setTransform(d,0,0,d,0,0); } }
 const ro = new ResizeObserver(size); ro.observe(document.body); size();
-const flakes = Array.from({length: reduce ? 15 : 45}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
+const flakes = Array.from({length: reduce ? 30 : 110}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
 
 /* ---------- confetti ---------- */
 const COL = ['#f6b400','#f6b400','#ffd24a','#c8a97a','#e6d3b3','#f5efe4','#121110'];
@@ -368,7 +368,7 @@ function rain(ms){ rainUntil = performance.now() + (reduce ? ms/3 : ms); }
 
 function frame(now){
   const W = innerWidth, H = innerHeight;
-  sx.clearRect(0,0,W,H); sx.fillStyle = 'rgba(230,211,179,.55)';
+  sx.clearRect(0,0,W,H); sx.fillStyle = 'rgba(255,255,255,.85)';
   for (const f of flakes) {
     f.y += f.v / H * 2.2; f.p += .01; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
     sx.beginPath(); sx.arc((f.x*W + Math.sin(f.p)*12), f.y*H, f.r, 0, 7); sx.fill();
@@ -399,5 +399,6 @@ window.claude?.hot?.snapshot?.(() => state);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
+<script src="music.js"></script>
 </body>
 </html>

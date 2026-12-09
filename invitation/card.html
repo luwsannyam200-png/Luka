@@ -10,8 +10,8 @@
 /* The printed card is also the AR image target: keep it rich in detail and high in contrast. */
 @page{size:A5;margin:0}
 *{box-sizing:border-box}
-html,body{margin:0;background:#3a352c}
-.card{width:1200px;height:1700px;margin:0 auto;position:relative;overflow:hidden;background:radial-gradient(90% 60% at 50% 38%,#221f1a 0%,#1c1a17 55%,#0a0908 100%);color:#f5efe4;font-family:Nunito,system-ui,sans-serif}
+html,body{margin:0;background:#3a4a46}
+.card{width:1200px;height:1700px;margin:0 auto;position:relative;overflow:hidden;background:radial-gradient(90% 60% at 50% 38%,#1d5a4d 0%,#0f3a33 55%,#08241f 100%);color:#f5efe4;font-family:Nunito,system-ui,sans-serif}
 #flakes{position:absolute;inset:0}
 .top{position:absolute;left:80px;right:80px;top:70px;display:flex;justify-content:space-between;align-items:flex-start}
 h1{font:800 92px/1.02 Unbounded,sans-serif;white-space:nowrap;letter-spacing:-.03em;margin:0;color:#fff}
@@ -78,11 +78,11 @@ h1 span{display:block;color:#f6b400}
   // seeded snowflakes and sparkles give the camera plenty of detail to lock on to
   let s = 42; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
   let f = '';
-  for (let i = 0; i < 140; i++) {
+  for (let i = 0; i < 260; i++) {
     const x = r() * 1200, y = r() * 1700, k = r();
     if ((y < 340 && x < 960) || y > 1200) continue;
-    if (k < .85) f += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.5 + r() * 3).toFixed(1)}" fill="#c8a97a" opacity="${(.35 + r() * .5).toFixed(2)}"/>`;
-    else { const z = 8 + r() * 14; f += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(r()*60).toFixed(0)})" stroke="#c8a97a" stroke-width="2.5" stroke-linecap="round" opacity=".6"><path d="M0 -${z}V${z}M-${z*.87} -${z/2}L${z*.87} ${z/2}M-${z*.87} ${z/2}L${z*.87} -${z/2}"/></g>`; }
+    if (k < .85) f += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.5 + r() * 3).toFixed(1)}" fill="#fff" opacity="${(.4 + r() * .6).toFixed(2)}"/>`;
+    else { const z = 8 + r() * 14; f += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(r()*60).toFixed(0)})" stroke="#e8f6f1" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M0 -${z}V${z}M-${z*.87} -${z/2}L${z*.87} ${z/2}M-${z*.87} ${z/2}L${z*.87} -${z/2}"/></g>`; }
   }
   document.getElementById('flakes').innerHTML = f;
 }

@@ -167,10 +167,10 @@ export async function createInviteScene() {
   const C = buildChest(); C.chest.position.set(0.37, 0, 0.27); C.chest.rotation.y = -0.5; root.add(C.chest);
 
   // falling snow over the card
-  const N = 70, pos = new Float32Array(N * 3);
+  const N = 220, pos = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { pos[i * 3] = rnd() - .5; pos[i * 3 + 1] = rnd() * 1.1; pos[i * 3 + 2] = (rnd() - .5) * 1.4; }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xe6d3b3, size: .007, transparent: true, opacity: .6, depthWrite: false }));
+  const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: .008, transparent: true, opacity: .9, depthWrite: false }));
   root.add(snow);
 
   // confetti pieces (reused)
