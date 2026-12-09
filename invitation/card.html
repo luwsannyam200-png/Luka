@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хэвлэх урилгын карт</title>
+<meta name="claude:search" content="Printable New Year invitation card for a planning team, sized A5. It shows a candy-decorated Christmas tree with a toy dump truck and a treasure chest, a QR code to scan, and three steps; the printed card is also the target that a phone camera recognises to show the 3D tree in augmented reality.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* The printed card is also the AR image target: keep it rich in detail and high in contrast. */
+@page{size:A5;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#3a4a46}
+.card{width:1200px;height:1700px;margin:0 auto;position:relative;overflow:hidden;background:radial-gradient(90% 60% at 50% 38%,#1d5a4d 0%,#0f3a33 55%,#08241f 100%);color:#f4f7f2;font-family:Nunito,system-ui,sans-serif}
+#flakes{position:absolute;inset:0}
+.top{position:absolute;left:80px;right:80px;top:70px;display:flex;justify-content:space-between;align-items:flex-start}
+h1{font:800 92px/1.02 Unbounded,sans-serif;white-space:nowrap;letter-spacing:-.03em;margin:0;color:#fff}
+h1 span{display:block;color:#ff5a6e}
+.yr{font:800 120px/1 Unbounded,sans-serif;color:#ffd66b;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.02em}
+.org{position:absolute;left:84px;top:286px;font:700 30px Nunito,sans-serif;color:#cfe5df}
+.scene{position:absolute;left:0;right:0;top:350px;height:860px}
+.scene svg.tree{position:absolute;left:310px;width:580px;top:10px}
+.ground{position:absolute;left:120px;right:120px;top:700px;height:190px;border-radius:50%;background:radial-gradient(closest-side,#f4fbf8 0%,#cfe5df 70%,rgba(207,229,223,0) 100%)}
+.truck{position:absolute;left:70px;top:690px;width:300px}
+.chest{position:absolute;right:60px;top:660px;width:280px}
+.panel{position:absolute;left:60px;right:60px;bottom:60px;height:420px;background:#f4f7f2;color:#0b201c;border-radius:36px;display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center;padding:40px 48px;border:8px solid #d7263d}
+#qr{width:340px;height:340px;background:#fff;padding:14px;border-radius:18px;border:4px solid #0f3a33}
+#qr svg{width:100%;height:100%;display:block}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:62px 1fr;gap:18px;align-items:center;font:700 32px/1.25 Nunito,sans-serif}
+.steps b{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#0f3a33;color:#ffd66b;font:800 30px Unbounded,sans-serif}
+.steps small{display:block;font:600 24px Nunito,sans-serif;color:#466a61}
+@media print{html,body{background:none}.card{width:148mm;height:210mm;zoom:.4661}}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <svg id="flakes" viewBox="0 0 1200 1700" preserveAspectRatio="none"></svg>
+  <div class="top">
+    <h1>Шинэ жилийн<span>урилга</span></h1>
+    <div class="yr">2027</div>
+  </div>
+  <div class="org">Тээврийн төлөвлөлт, засварын алба · Төлөвлөлтийн баг</div>
+  <div class="scene">
+    <div class="ground"></div>
+    <svg class="tree" id="tree" viewBox="0 0 300 440"></svg>
+    <svg class="truck" viewBox="0 0 130 78">
+      <ellipse cx="66" cy="74" rx="58" ry="4" fill="#000" opacity=".22"/>
+      <rect x="44" y="4" width="16" height="14" rx="2" fill="#d7263d"/><rect x="50" y="4" width="4" height="14" fill="#ffd66b"/><rect x="44" y="9" width="16" height="4" fill="#ffd66b"/>
+      <path d="M6 16 L84 12 L88 44 L14 44 Z" fill="#f2b705"/><path d="M6 16 L84 12 L85 20 L9 24 Z" fill="#ffd34d"/><path d="M14 44 L88 44 L87 38 L13 38 Z" fill="#c48f00"/>
+      <path d="M84 12 L114 16 L114 22 L86 20 Z" fill="#e0a800"/>
+      <rect x="90" y="22" width="22" height="20" rx="3" fill="#f2b705"/><rect x="95" y="25" width="14" height="9" rx="2" fill="#bfe6f2"/><rect x="95" y="25" width="5" height="9" fill="#e9f8fc"/>
+      <rect x="10" y="42" width="108" height="9" rx="3" fill="#2a2a2a"/><rect x="112" y="44" width="8" height="5" fill="#ffe9a0"/>
+      <circle cx="32" cy="58" r="15" fill="#1b1b1b"/><circle cx="32" cy="58" r="7" fill="#8a8a8a"/><circle cx="96" cy="58" r="15" fill="#1b1b1b"/><circle cx="96" cy="58" r="7" fill="#8a8a8a"/>
+    </svg>
+    <svg class="chest" viewBox="0 0 220 190">
+      <ellipse cx="110" cy="182" rx="98" ry="7" fill="#000" opacity=".25"/>
+      <rect x="20" y="92" width="180" height="86" rx="8" fill="#8a4a22"/><rect x="20" y="92" width="180" height="14" fill="#6b3818"/>
+      <rect x="20" y="130" width="180" height="4" fill="#6b3818"/><rect x="20" y="154" width="180" height="4" fill="#6b3818"/>
+      <rect x="36" y="92" width="16" height="86" fill="#e7b43a"/><rect x="168" y="92" width="16" height="86" fill="#e7b43a"/>
+      <path d="M14 94 L14 64 Q110 18 206 64 L206 94 Z" fill="#9c5528"/><path d="M14 64 Q110 18 206 64 L206 72 Q110 28 14 72 Z" fill="#b8693a"/>
+      <path d="M36 94 L36 54 Q44 50 52 47 L52 94 Z M168 94 L168 47 Q176 50 184 54 L184 94Z" fill="#e7b43a"/>
+      <rect x="10" y="88" width="200" height="8" rx="3" fill="#e7b43a"/>
+      <rect x="96" y="96" width="28" height="32" rx="5" fill="#ffd66b" stroke="#9a7300" stroke-width="2"/><circle cx="110" cy="109" r="4" fill="#5a3a00"/><rect x="108" y="111" width="4" height="9" fill="#5a3a00"/>
+    </svg>
+  </div>
+  <div class="panel">
+    <div id="qr"></div>
+    <ol class="steps">
+      <li><b>1</b><span>QR-г утсаараа уншуулна<small>Төлөвлөлтийн багийнханд зориулав</small></span></li>
+      <li><b>2</b><span>Нууц үгээ тааж нээнэ<small>WE ARE . . . . . . . .</small></span></li>
+      <li><b>3</b><span>Камераа энэ картанд чиглүүлнэ<small>Мод, машин, шидэт авдар гарч ирнэ</small></span></li>
+    </ol>
+  </div>
+</div>
+<script src="qrcode.js"></script>
+<script src="tree-art.js"></script>
+<script>
+{
+  const URL_QR = 'https://luwsannyam200-png.github.io/Luka/invitation/#planners';
+  const q = qrcode(0, 'M'); q.addData(URL_QR); q.make();
+  document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 0, scalable: true});
+  drawTreeArt(document.getElementById('tree'));
+  // seeded snowflakes and sparkles give the camera plenty of detail to lock on to
+  let s = 42; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let f = '';
+  for (let i = 0; i < 260; i++) {
+    const x = r() * 1200, y = r() * 1700, k = r();
+    if ((y < 340 && x < 960) || y > 1200) continue;
+    if (k < .7) f += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.5 + r() * 4).toFixed(1)}" fill="#fff" opacity="${(.4 + r() * .6).toFixed(2)}"/>`;
+    else { const z = 8 + r() * 14; f += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(r()*60).toFixed(0)})" stroke="#e8f6f1" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M0 -${z}V${z}M-${z*.87} -${z/2}L${z*.87} ${z/2}M-${z*.87} ${z/2}L${z*.87} -${z/2}"/></g>`; }
+  }
+  document.getElementById('flakes').innerHTML = f;
+}
+</script>
+</body>
+</html>
