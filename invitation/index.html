@@ -11,13 +11,13 @@
 /* VOICE occasion: calm, minimal, festive for colleagues
    IDEA a winter night at the mine: the planners' tree wrapped by a spiral haul road, a T7H truck climbing it, a treasure chest holding the invitation
    PICTURE lit tree with orbiting yellow dump truck; chest beside it; QR ticket and a single PLANNERS jigsaw piece that fills the gap after WE ARE
-   COLOUR green winter night #0a2420 background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
+   COLOUR warm golden bokeh night (#463010 to #1f1405) background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded (display) + Nunito (text), both with Cyrillic
    LAYOUT one screen per step; tree+chest side by side on laptop, stacked on phone */
-:root{color-scheme:dark;--bg:#0a2420;--bg2:#0f3a33;--ink:#f5efe4;--mut:#c8a97a;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
+:root{color-scheme:dark;--bg:#3a2810;--bg2:#5a3e16;--ink:#fff8ea;--mut:#f0dcb0;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#14463d 0%,var(--bg) 60%,#061512 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(70% 45% at 15% 5%,rgba(255,214,130,.38),transparent 70%),radial-gradient(55% 40% at 90% 28%,rgba(255,190,90,.26),transparent 70%),radial-gradient(80% 50% at 50% 100%,rgba(255,200,110,.16),transparent 70%),radial-gradient(130% 100% at 50% 35%,#6b4a1a 0%,#463010 45%,#1f1405 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.disp{font-family:Unbounded,Nunito,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -91,7 +91,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @keyframes wob{0%,80%,100%{transform:none}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
 .cta{background:var(--yel);color:#121110;border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:44px;box-shadow:0 4px 0 #8a6500}
 /* letter */
-.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:rgba(4,18,15,.55)}
+.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:rgba(20,12,4,.55)}
 .letter.on{display:grid}
 .ghost{background:none;border:2px solid #1c1a17;color:#1c1a17;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
 @media(max-width:700px){.scene{grid-template-columns:minmax(0,1fr)}.chestbox{padding-bottom:0}.chest{width:min(190px,60vw)}}
@@ -116,7 +116,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <section class="step" id="s2" aria-label="Нууц үг">
   <div class="pz">
     <p class="org">Зөвхөн төлөвлөгчид нэвтэрнэ</p>
-    <div class="line"><h1 class="we">WE ARE</h1><div class="hole" id="hole"><svg viewBox="0 0 480 240" aria-hidden="true"><path id="holePath" fill="#06201b" stroke="#c8a97a" stroke-width="4" stroke-dasharray="14 10"/></svg></div></div>
+    <div class="line"><h1 class="we">WE ARE</h1><div class="hole" id="hole"><svg viewBox="0 0 480 240" aria-hidden="true"><path id="holePath" fill="rgba(20,12,3,.55)" stroke="#f0dcb0" stroke-width="4" stroke-dasharray="14 10"/></svg></div></div>
     <div class="arena" id="arena"></div>
     <div class="pc" id="pc" role="button" tabindex="0" aria-label="PLANNERS хэсгийг хоосон зайд нь оруулах">
       <svg viewBox="0 0 480 240" aria-hidden="true">
@@ -373,7 +373,7 @@ const sc = $('snow'), sx = sc.getContext('2d');
 const fc = $('fx'), fx = fc.getContext('2d');
 function size(){ const d = devicePixelRatio || 1; for (const [c,x] of [[sc,sx],[fc,fx]]) { c.width = innerWidth*d; c.height = innerHeight*d; x.setTransform(d,0,0,d,0,0); } }
 const ro = new ResizeObserver(size); ro.observe(document.body); size();
-const flakes = Array.from({length: reduce ? 0 : 110}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
+const flakes = Array.from({length: 0}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
 
 /* ---------- confetti ---------- */
 const COL = ['#f6b400','#ffd24a','#a51c2e','#d8404f','#1f6b4c','#c8a97a','#f5efe4'];
@@ -428,6 +428,7 @@ window.claude?.hot?.snapshot?.(() => state);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
+<script src="bokeh.js"></script>
 <script src="event.js"></script>
 <script src="music.js"></script>
 </body>
