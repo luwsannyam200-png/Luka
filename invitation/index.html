@@ -43,10 +43,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #s1{padding-top:max(72px,env(safe-area-inset-top))}
 @media(pointer:coarse){#s1 .skip{order:-1;margin:0 0 22px;background:var(--yel);color:#121110;text-decoration:none;border-radius:999px;padding:14px 30px;min-height:52px;font-size:18px;font-weight:800;box-shadow:0 4px 0 #8a6500}#s1 #qr{width:min(170px,46vw)}#s1 .qrcap{display:block}#s1 .ask{font-size:15px}}
 /* step 2: puzzle */
-.pz{width:min(820px,100%);text-align:center;position:relative}
-.pz .we{font-size:clamp(34px,9vw,64px);font-weight:800;color:var(--snow)}
-.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(10px,2.5vw,22px);margin-top:10px}
-.hole{width:min(360px,80vw);aspect-ratio:2/1;position:relative}
+#s2{--hw:min(360px,80vw);overflow:hidden}
+.pz{width:min(820px,100%);text-align:center;position:relative;z-index:1}
+/* WE ARE sits exactly on the board piece above the gap: piece body = hw*5/6 x hw/3, the gap's svg box adds hw/12 on each side */
+.pz .we{height:calc(var(--hw)/3);margin:0 0 calc(var(--hw)/-12);display:grid;place-items:center;font-size:clamp(28px,calc(var(--hw)*.14),50px);font-weight:800;color:#121110;position:relative;z-index:1}
+.line{display:flex;flex-direction:column;align-items:center;margin-top:14px}
+.hole{width:var(--hw);aspect-ratio:2/1;position:relative}
+#board{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask:radial-gradient(closest-side at var(--bx,50%) var(--by,40%),#000 45%,transparent 100%);mask:radial-gradient(farthest-side at var(--bx,50%) var(--by,40%),#000 30%,transparent 100%)}
+#board .pcs path{transition:fill .5s}
+.solved #board .pcs path{animation:glow 1.2s ease-out both;animation-delay:var(--d,0s)}
+@keyframes glow{40%{fill:rgba(255,226,140,.55)}}
 .hole svg,.pc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .arena{position:relative;height:clamp(200px,34vw,260px)}
 .pc{position:absolute;left:0;top:0;width:min(360px,80vw);aspect-ratio:2/1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55));z-index:5}
@@ -59,7 +65,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .hint.err{color:#f6b400;font-weight:700}
 .hint.good{color:var(--gold);font-weight:800}
 #reset[hidden]{display:none}
-.solved #holePath{stroke:none;fill:none}
+.solved #holePath{stroke:none;fill:none;filter:none}
 .reset{background:none;border:2px solid #8c6f47;color:var(--snow);border-radius:999px;padding:8px 18px;min-height:44px}
 /* step 3: tree scene */
 .scene-h{text-align:center;margin-bottom:8px}
@@ -114,9 +120,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </section>
 
 <section class="step" id="s2" aria-label="Нууц үг">
+  <svg id="board" aria-hidden="true"></svg>
   <div class="pz">
     <p class="org">Зөвхөн төлөвлөгчид нэвтэрнэ</p>
-    <div class="line"><h1 class="we">WE ARE</h1><div class="hole" id="hole"><svg viewBox="0 0 480 240" aria-hidden="true"><path id="holePath" fill="rgba(20,12,3,.55)" stroke="#f0dcb0" stroke-width="4" stroke-dasharray="14 10"/></svg></div></div>
+    <div class="line"><h1 class="we">WE ARE</h1><div class="hole" id="hole"><svg viewBox="0 0 480 240" aria-hidden="true"><defs><filter id="inset" x="-10%" y="-10%" width="120%" height="120%"><feOffset dx="0" dy="6"/><feGaussianBlur stdDeviation="6" result="b"/><feComposite in="SourceGraphic" in2="b" operator="arithmetic" k2="1" k3="-.7"/></filter></defs><path id="holePath" fill="#1c1205" fill-opacity=".85" stroke="rgba(255,230,180,.55)" stroke-width="3" filter="url(#inset)"/></svg></div></div>
     <div class="arena" id="arena"></div>
     <div class="pc" id="pc" role="button" tabindex="0" aria-label="PLANNERS хэсгийг хоосон зайд нь оруулах">
       <svg viewBox="0 0 480 240" aria-hidden="true">
@@ -264,11 +271,42 @@ function holeTarget(){
   return { x: hr.left - sr.left + (hr.width - pc.offsetWidth) / 2, y: hr.top - sr.top + (hr.height - pc.offsetHeight) / 2 };
 }
 let prefetched = false;
+/* the board: a jigsaw of pieces the size of PLANNERS, locked around the gap, WE ARE printed on the piece above it */
+function edgeH(x0, x1, y, s, T){ const m = (x0 + x1) / 2, k = Math.sign(x1 - x0);
+  return `L${m - k*T*.55} ${y} C${m - k*T*.2} ${y + s*T*.35} ${m - k*T*1.1} ${y + s*T} ${m} ${y + s*T} C${m + k*T*1.1} ${y + s*T} ${m + k*T*.2} ${y + s*T*.35} ${m + k*T*.55} ${y} L${x1} ${y}`; }
+function edgeV(x, y0, y1, s, T){ const m = (y0 + y1) / 2, k = Math.sign(y1 - y0);
+  return `L${x} ${m - k*T*.55} C${x + s*T*.35} ${m - k*T*.2} ${x + s*T} ${m - k*T*1.1} ${x + s*T} ${m} C${x + s*T} ${m + k*T*1.1} ${x + s*T*.35} ${m + k*T*.2} ${x} ${m + k*T*.55} L${x} ${y1}`; }
+const hsh = (i, j, t) => (((i * 73856093) ^ (j * 19349663) ^ t) >>> 0);
+// tab direction of each edge; the gap's own edges match the PLANNERS piece (tabs up and right, sockets left and bottom)
+function sH(i, j){ if (i === 0 && (j === 0 || j === 1)) return -1; return hsh(i, j, 11) % 2 ? 1 : -1; }
+function sV(i, j){ if (j === 0 && (i === 0 || i === 1)) return 1; return hsh(i, j, 29) % 2 ? 1 : -1; }
+function drawBoard(){
+  const b = $('board'), s2 = $('s2').getBoundingClientRect(), hr = hole.getBoundingClientRect();
+  if (!hr.width) return;
+  const k = hr.width / 480, cw = 400*k, ch = 160*k, T = 34*k;
+  const ox = hr.left - s2.left + 40*k, oy = hr.top - s2.top + 40*k; // gap body top-left
+  const W = s2.width, H = s2.height;
+  b.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  b.style.setProperty('--bx', (ox + cw/2) + 'px'); b.style.setProperty('--by', (oy + ch/2) + 'px');
+  const i0 = Math.floor(-ox / cw) - 1, i1 = Math.ceil((W - ox) / cw), j0 = Math.floor(-oy / ch) - 1, j1 = Math.ceil((H - oy) / ch);
+  let pcs = '', lines = '';
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+    if (i === 0 && j === 0) continue;
+    const x = ox + i*cw, y = oy + j*ch;
+    const d = `M${x} ${y} ` + edgeH(x, x + cw, y, sH(i, j), T) + ' ' + edgeV(x + cw, y, y + ch, sV(i + 1, j), T) + ' ' + edgeH(x + cw, x, y + ch, sH(i, j + 1), T) + ' ' + edgeV(x, y + ch, y, sV(i, j), T) + 'Z';
+    const we = i === 0 && j === -1, tone = hsh(i, j, 5) % 4;
+    const fill = we ? '#fff3d6' : ['rgba(255,226,160,.10)','rgba(255,214,140,.16)','rgba(255,236,190,.07)','rgba(246,180,0,.13)'][tone];
+    const dist = Math.hypot(i, j + .5);
+    pcs += `<path d="${d}" fill="${fill}" style="--d:${(dist*.08).toFixed(2)}s"/>`;
+    lines += `<path d="${d}"/>`;
+  }
+  b.innerHTML = `<g class="pcs">${pcs}</g><g fill="none" stroke="rgba(40,24,4,.55)" stroke-width="2.2" stroke-linejoin="round">${lines}</g><g fill="none" stroke="rgba(255,236,190,.38)" stroke-width="1" transform="translate(1.2 1.2)">${lines}</g>`;
+}
 function buildPuzzle(){
-  requestAnimationFrame(home); armNudge();
+  requestAnimationFrame(() => { home(); drawBoard(); }); armNudge();
   if (!prefetched) { prefetched = true; for (const u of ['ar.html','scene3d.js','lib/three.module.min.js','lib/mindar/mindar-image-three.prod.js','card.mind','card-thumb.webp']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.append(l); } }
 }
-const pro = new ResizeObserver(() => { if (solved) { const t = holeTarget(); pos.x = t.x; pos.y = t.y; setPc(); } else if (!dragSt) home(); });
+const pro = new ResizeObserver(() => { if (state.step === 2) drawBoard(); if (solved) { const t = holeTarget(); pos.x = t.x; pos.y = t.y; setPc(); } else if (!dragSt) home(); });
 pro.observe(document.body);
 function snapIn(){
   const t = holeTarget();
