@@ -20,37 +20,41 @@ button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #app,#view{position:fixed;inset:0}
 #view canvas{display:block;width:100%;height:100%;touch-action:none}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.sheet{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-left))}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;overflow:auto;padding:max(64px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
+.sheet .box{margin:auto}
+.note{font-size:14px}
+.note[hidden]{display:none}
 .sheet[hidden]{display:none}
 .box{width:min(440px,100%);text-align:center;display:grid;gap:16px;justify-items:center}
 .box h1{font-size:clamp(26px,7vw,36px)}
 .box p{margin:0;color:var(--mut)}
-.thumb{width:min(190px,48vw);border-radius:12px;border:4px solid var(--snow);transform:rotate(-4deg);box-shadow:0 14px 0 -6px #8c6f47}
+.thumb{width:min(190px,48vw);height:auto;border-radius:12px;border:4px solid var(--snow);transform:rotate(-4deg);box-shadow:0 14px 0 -6px #8c6f47}
 .cta{background:var(--yel);color:#121110;border:0;border-radius:999px;padding:13px 26px;font-weight:800;min-height:48px;box-shadow:0 4px 0 #8a6500}
 .ghost{background:none;border:2px solid #8c6f47;color:var(--snow);border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700}
 .err{color:#f6b400!important;font-weight:700}
-.hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(4,18,15,.85))}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(4,18,15,0),rgba(4,18,15,.75) 35%,rgba(4,18,15,.95))}
 .hud[hidden]{display:none}
 .hint{width:100%;text-align:center;font-weight:800;text-shadow:0 2px 6px #000}
 .aim{position:fixed;inset:0;z-index:10;display:grid;place-items:center;pointer-events:none}
 .aim[hidden]{display:none}
 .aim div{width:min(62vw,300px);aspect-ratio:1200/1700;border:3px dashed rgba(255,255,255,.85);border-radius:18px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.04);border-color:var(--gold)}}
-.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:16px;background:rgba(4,18,15,.55)}
+.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:rgba(4,18,15,.55)}
 .letter.on{display:grid}
 .card{width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--snow);color:#121110;border-radius:20px;padding:clamp(22px,5vw,36px);text-align:center;border:6px solid var(--red);outline:2px dashed var(--gold);outline-offset:-14px;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes rise{from{transform:translateY(40vh) scale(.3);opacity:0}}
+@keyframes rise{from{transform:translate(0,12vh) scale(.15);opacity:0}}
 .card h2{font-size:clamp(24px,6vw,32px);color:#121110}
 .card .msg{font-size:17px;margin:16px 0 18px}
 .card .msg b{color:#1c1a17}
 .date{display:inline-grid;grid-auto-flow:column;gap:10px;align-items:center;background:#1c1a17;color:#fff;border-radius:14px;padding:10px 18px}
 .date .d{font:800 clamp(28px,8vw,40px) Unbounded,sans-serif;color:var(--gold);white-space:nowrap}
 .date .l{font-size:14px;text-align:left;line-height:1.3}
+.det{margin:12px 0 0;display:grid;gap:4px;justify-items:center}.det[hidden]{display:none}.det .ev{background:#1c1a17;color:var(--gold);border-radius:999px;padding:6px 16px;font-weight:800}.det .rsvp{font-size:14px;color:#5a4a33}
 .card .sign{margin:18px 0 0;font-weight:800;color:#1c1a17}
 .card .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 .card .ghost{border-color:#1c1a17;color:#1c1a17}
-@media(prefers-reduced-motion:reduce){.aim div{animation:none}}
+@media(prefers-reduced-motion:reduce){.aim div,.card{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 </head>
@@ -61,9 +65,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <section class="sheet" id="start">
   <div class="box">
-    <img class="thumb" src="card.png" alt="Хэвлэсэн урилгын карт">
+    <img class="thumb" src="card-thumb.webp" width="400" height="567" alt="Хэвлэсэн урилгын карт: шинэ жилийн мод, T7H машин, шидэт авдар">
     <h1>Урилгын картаа гартаа бариарай</h1>
-    <p>Камераа картанд чиглүүлэхэд мод, түүнийг ороосон замаар өгсөх T7H машин, шидэт авдар гарч ирнэ.</p>
+    <p>Картаа ширээн дээр тавиад камераа 30–40 см зайнаас чиглүүлээрэй. Мод, түүнийг ороосон замаар өгсөх T7H машин, шидэт авдар гарч ирнэ.</p>
+    <p class="note">Камерын зөвшөөрөл асуухад «Зөвшөөрөх / Allow» дарна уу.</p>
+    <p class="note err" id="iab" hidden>Messenger, Facebook дотор камер ажиллахгүй байж магадгүй. Баруун дээд «⋯» товчоор Safari эсвэл Chrome-оор нээнэ үү.</p>
     <p class="err" id="msg" hidden></p>
     <button class="cta" id="cam">Камер нээх</button>
     <button class="ghost" id="nocam">Картгүй 3D-ээр үзэх</button>
@@ -71,17 +77,19 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </section>
 
 <div class="hud" id="hud" hidden>
-  <div class="hint" id="hint">Камераа урилгын картанд чиглүүлээрэй</div>
+  <div class="hint" id="hint" aria-live="polite">Камераа урилгын картанд чиглүүлээрэй</div>
   <button class="cta" id="openBtn" hidden>Шидэт авдрыг нээх</button>
+  <button class="ghost" id="to3d" hidden>Картгүй 3D-ээр үзэх</button>
 </div>
 
 <div class="letter" id="letter" role="dialog" aria-modal="true" aria-labelledby="lt">
   <div class="card">
     <h2 id="lt">Урилга</h2>
     <p class="msg"><b>Эрхэм төлөвлөгч Таныг</b> 2026 онд стресс, бухимдлын хажуугаар хүлээсэн үүрэг хариуцлагадаа үнэнчээр, бүтээлчээр, чин сэтгэлээсээ ажилласан тул 2026 оны 12-р сарын 24-нд болох Шинэ жилийн баярт урьж байна.</p>
-    <div class="date"><span class="d">12.24</span><span class="l">2026 он<br>Шинэ жилийн баяр</span></div>
+    <div class="date"><span class="d">12.24</span><span class="l">2027 оныг<br>угтах баяр</span></div>
+    <p class="det" data-ev hidden></p>
     <p class="sign">Тээврийн төлөвлөлт, засварын алба</p>
-    <div class="row"><button class="cta" id="again">Дахин солиут буудах</button><button class="ghost" id="close">Мод руу буцах</button></div>
+    <div class="row"><button class="cta" id="again">Дахин салют буудах</button><button class="ghost" id="close">Мод руу буцах</button></div>
   </div>
 </div>
 <canvas id="fx"></canvas>
@@ -93,7 +101,14 @@ import { createInviteScene } from './scene3d.js';
 
 const $ = (id) => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let inv = null, cam = null, dom = null;
+let inv = null, cam = null, dom = null, started = false;
+if (/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|KAKAOTALK/i.test(navigator.userAgent)) $('iab').hidden = false;
+for (const u of ['lib/mindar/mindar-image-three.prod.js', 'card.mind']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.append(l); }
+function showLetter() { const l = $('letter'); l.classList.add('on'); $('close').focus(); }
+function hideLetter() { $('letter').classList.remove('on'); }
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('letter').classList.contains('on')) $('close').click(); });
+$('letter').addEventListener('click', (e) => { if (e.target.id === 'letter') $('close').click(); });
+$('to3d').onclick = () => { location.hash = 'preview'; location.reload(); };
 
 function lights(scene) {
   scene.add(new THREE.HemisphereLight(0xffffff, 0x3a352c, 1.6));
@@ -106,11 +121,11 @@ function openChest() {
   inv.open();
   $('openBtn').hidden = true;
   $('hint').textContent = 'Шидэт авдар нээгдлээ!';
-  setTimeout(() => { $('letter').classList.add('on'); cannons(); rain(7000); }, 1000);
+  setTimeout(() => { showLetter(); cannons(); rain(2500); }, reduce ? 300 : 1600);
 }
 $('openBtn').onclick = openChest;
-$('again').onclick = () => { cannons(); rain(5000); inv && inv.open(); };
-$('close').onclick = () => { $('letter').classList.remove('on'); $('openBtn').hidden = false; $('openBtn').textContent = 'Урилгыг дахин үзэх'; $('openBtn').onclick = () => $('letter').classList.add('on'); };
+$('again').onclick = () => { cannons(); rain(2500); inv && inv.open(); };
+$('close').onclick = () => { hideLetter(); $('openBtn').hidden = false; $('openBtn').textContent = 'Урилгыг дахин үзэх'; $('openBtn').onclick = showLetter; $('openBtn').focus(); };
 
 function tapToOpen(el) {
   const ray = new THREE.Raycaster(), v = new THREE.Vector2();
@@ -125,6 +140,7 @@ function tapToOpen(el) {
 
 /* ---------- camera AR ---------- */
 $('cam').onclick = async () => {
+  if (started) return;
   $('cam').disabled = true; $('cam').textContent = 'Ачаалж байна…'; $('msg').hidden = true;
   try {
     const { MindARThree } = await import('./lib/mindar/mindar-image-three.prod.js');
@@ -134,9 +150,12 @@ $('cam').onclick = async () => {
     lights(scene);
     const anchor = mind.addAnchor(0);
     inv.root.rotation.x = Math.PI / 2; anchor.group.add(inv.root);
-    anchor.onTargetFound = () => { $('aim').hidden = true; $('hint').textContent = inv.opened ? 'Урилгын карт олдлоо!' : 'Шидэт авдар дээр дарж нээгээрэй'; if (!inv.opened) $('openBtn').hidden = false; };
+    let found = false;
+    anchor.onTargetFound = () => { found = true; $('to3d').hidden = true; $('aim').hidden = true; $('hint').textContent = inv.opened ? 'Урилгын карт олдлоо!' : 'Шидэт авдар дээр дарж нээгээрэй'; if (!inv.opened) $('openBtn').hidden = false; };
     anchor.onTargetLost = () => { $('aim').hidden = false; $('hint').textContent = 'Камераа урилгын картанд чиглүүлээрэй'; };
     await mind.start();
+    started = true;
+    setTimeout(() => { if (!found) { $('hint').textContent = 'Гэрэлтэй газар, картаа бүтнээр нь харуулаарай'; $('to3d').hidden = false; } }, 10000);
     $('start').hidden = true; $('hud').hidden = false; $('aim').hidden = false;
     tapToOpen($('app'));
     const clock = new THREE.Clock();
@@ -152,17 +171,22 @@ $('cam').onclick = async () => {
 
 /* ---------- 3D view without camera ---------- */
 $('nocam').onclick = async () => {
+  if (started) return;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    inv = await createInviteScene();
+  } catch (e) { console.error(e); location.href = 'index.html#tree'; return; }
+  started = true;
   $('start').hidden = true;
-  inv = await createInviteScene();
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
   $('view').append(renderer.domElement);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b2b26);
   lights(scene);
   const tex = new THREE.TextureLoader().load('card.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1700 / 1200), new THREE.MeshStandardMaterial({ map: tex, roughness: .8 }));
   card.rotation.x = -Math.PI / 2; scene.add(card);
-  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x5a3a24, roughness: .9 }));
+  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x0f3a33, roughness: .9 }));
   table.rotation.x = -Math.PI / 2; table.position.y = -.002; scene.add(table);
   scene.add(inv.root); window.inviteScene = inv;
   cam = new THREE.PerspectiveCamera(42, 1, .01, 20);
@@ -187,6 +211,7 @@ $('nocam').onclick = async () => {
   });
 };
 if (location.hash === '#preview') $('nocam').click();
+addEventListener('hashchange', () => { if (location.hash === '#preview') $('nocam').click(); });
 
 /* ---------- 2D confetti over everything ---------- */
 const fc = $('fx'), fx = fc.getContext('2d');
@@ -196,13 +221,13 @@ const COL = ['#f6b400', '#f6b400', '#ffd24a', '#c8a97a', '#e6d3b3', '#f5efe4', '
 let parts = [], rainUntil = 0;
 const piece = (x, y, vx, vy, kind) => ({ x, y, vx, vy, kind, a: Math.random() * 6, va: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, h: kind === 'rib' ? 26 + Math.random() * 20 : 4 + Math.random() * 6, c: COL[Math.random() * COL.length | 0], ph: Math.random() * 6, life: 0 });
 function cannons() {
-  const n = reduce ? 40 : 150;
+  const n = reduce ? 5 : 150;
   for (const side of [0, 1]) for (let i = 0; i < n; i++) {
     const a = (side ? -Math.PI * .68 : -Math.PI * .32) + (Math.random() - .5) * .5, s = 12 + Math.random() * 10;
     parts.push(piece(side ? innerWidth : 0, innerHeight, Math.cos(a) * s, Math.sin(a) * s, Math.random() < .25 ? 'rib' : 'sq'));
   }
 }
-const rain = (ms) => { rainUntil = performance.now() + (reduce ? ms / 3 : ms); };
+const rain = (ms) => { if (!reduce) rainUntil = performance.now() + ms; };
 function frame(now) {
   const W = innerWidth, H = innerHeight;
   if (now < rainUntil) for (let i = 0; i < 3; i++) parts.push(piece(Math.random() * W, -20, (Math.random() - .5) * 1.5, 1 + Math.random() * 2, Math.random() < .3 ? 'rib' : 'sq'));
@@ -220,6 +245,7 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 </script>
+<script src="event.js"></script>
 <script src="music.js"></script>
 </body>
 </html>

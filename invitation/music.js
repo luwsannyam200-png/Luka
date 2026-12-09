@@ -16,19 +16,26 @@
   document.head.append(css);
   const btn = document.createElement('button');
   btn.className = 'mus' + (wanted ? '' : ' off');
-  btn.setAttribute('aria-label', 'Дуу асаах/унтраах');
+  const label = () => { btn.setAttribute('aria-pressed', String(wanted)); btn.setAttribute('aria-label', wanted ? 'Дуу унтраах' : 'Дуу асаах'); };
+  label();
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5a3 3 0 1 1-2-2.83V5l11-2v11.5a3 3 0 1 1-2-2.83V6.4l-7 1.27z"/><path class="bar" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4"/></svg>';
   const host = document.createElement('div'); host.id = 'musHost';
   document.body.append(btn, host);
 
-  function play() { if (player && ready && wanted) { player.playVideo(); started = true; } }
+  let fadeT = 0;
+  function play() {
+    if (!(player && ready && wanted)) return;
+    started = true; clearInterval(fadeT);
+    let v = 0; player.setVolume(0); player.playVideo();
+    fadeT = setInterval(() => { v = Math.min(70, v + 5); player.setVolume(v); if (v >= 70) clearInterval(fadeT); }, 110);
+  }
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    wanted = !wanted; ss('inv-music-off', wanted ? '0' : '1'); btn.classList.toggle('off', !wanted);
+    wanted = !wanted; ss('inv-music-off', wanted ? '0' : '1'); btn.classList.toggle('off', !wanted); label();
     if (!player || !ready) return;
-    wanted ? play() : player.pauseVideo();
+    if (wanted) play(); else { clearInterval(fadeT); player.pauseVideo(); }
   });
-  const firstTap = () => { if (!started) play(); };
+  const firstTap = (e) => { if (e.target.closest && e.target.closest('.mus')) return; if (!started || (player && ready && player.getPlayerState && player.getPlayerState() !== 1)) play(); };
   addEventListener('pointerdown', firstTap, true);
   addEventListener('keydown', firstTap, true);
 
@@ -38,7 +45,7 @@
       videoId: MUSIC_ID,
       playerVars: { start: from, autoplay: 0, controls: 0, playsinline: 1, rel: 0 },
       events: {
-        onReady: () => { ready = true; player.setVolume(70); if (ss('inv-music-t')) play(); },
+        onReady: () => { ready = true; if (ss('inv-music-t')) play(); },
         onStateChange: (e) => { if (e.data === 0) { player.seekTo(MUSIC_START, true); player.playVideo(); } }
       }
     });

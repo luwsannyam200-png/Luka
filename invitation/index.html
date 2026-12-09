@@ -21,7 +21,7 @@ h1,h2,.disp{font-family:Unbounded,Nunito,system-ui,sans-serif;letter-spacing:-.0
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#snow{z-index:0}#fx{z-index:50}
+#snow{z-index:0}#fx{z-index:35}
 .step{position:relative;z-index:1;min-height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px max(16px,5vw)}
 .step.on{display:flex;animation:fadein .7s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -38,6 +38,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .ticket .ask{font-size:17px;font-weight:700;margin:22px 0 4px;border-top:2px dashed #c8a97a;padding-top:18px}
 .ticket .org{color:#8c6f47}
 .skip{margin-top:22px;background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;min-height:44px}
+.qrcap{display:none;font-size:13px;color:#8c6f47;margin:0 0 6px}
+#s1{padding-top:max(72px,env(safe-area-inset-top))}
+@media(pointer:coarse){#s1 .skip{order:-1;margin:0 0 22px;background:var(--yel);color:#121110;text-decoration:none;border-radius:999px;padding:14px 30px;min-height:52px;font-size:18px;font-weight:800;box-shadow:0 4px 0 #8a6500}#s1 #qr{width:min(170px,46vw)}#s1 .qrcap{display:block}#s1 .ask{font-size:15px}}
 /* step 2: puzzle */
 .pz{width:min(820px,100%);text-align:center;position:relative}
 .pz .we{font-size:clamp(34px,9vw,64px);font-weight:800;color:var(--snow)}
@@ -54,6 +57,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .hint{margin-top:18px;color:var(--mut);min-height:52px}
 .hint.err{color:#f6b400;font-weight:700}
 .hint.good{color:var(--gold);font-weight:800}
+#reset[hidden]{display:none}
+.solved #holePath{stroke:none;fill:none}
 .reset{background:none;border:2px solid #8c6f47;color:var(--snow);border-radius:999px;padding:8px 18px;min-height:44px}
 /* step 3: tree scene */
 .scene-h{text-align:center;margin-bottom:8px}
@@ -85,21 +90,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @keyframes wob{0%,80%,100%{transform:none}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
 .cta{background:var(--yel);color:#121110;border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:44px;box-shadow:0 4px 0 #8a6500}
 /* letter */
-.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:16px;background:rgba(4,18,15,.55)}
+.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:rgba(4,18,15,.55)}
 .letter.on{display:grid}
 .card{width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--snow);color:#121110;border-radius:20px;padding:clamp(22px,5vw,36px);text-align:center;border:6px solid var(--red);outline:2px dashed var(--gold);outline-offset:-14px;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes rise{from{transform:translateY(40vh) scale(.3);opacity:0}}
+@keyframes rise{from{transform:translate(var(--fx,0),var(--fy,40vh)) scale(.15);opacity:0}}
 .card h2{font-size:clamp(24px,6vw,32px);color:#121110}
 .card .msg{font-size:17px;margin:16px 0 18px}
 .card .msg b{color:#1c1a17}
 .date{display:inline-grid;grid-auto-flow:column;gap:10px;align-items:center;background:#1c1a17;color:#fff;border-radius:14px;padding:10px 18px}
 .date .d{font:800 clamp(28px,8vw,40px) Unbounded,sans-serif;color:var(--gold);white-space:nowrap}
 .date .l{font-size:14px;text-align:left;line-height:1.3}
+.det{margin:12px 0 0;display:grid;gap:4px;justify-items:center}.det[hidden]{display:none}.det .ev{background:#1c1a17;color:var(--gold);border-radius:999px;padding:6px 16px;font-weight:800}.det .rsvp{font-size:14px;color:#5a4a33}
 .card .sign{margin:18px 0 0;font-weight:800;color:#1c1a17}
 .card .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 .ghost{background:none;border:2px solid #1c1a17;color:#1c1a17;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
 @media(max-width:700px){.scene{grid-template-columns:minmax(0,1fr)}.chestbox{padding-bottom:0}.chest{width:min(190px,60vw)}}
-@media(prefers-reduced-motion:reduce){.wheel,.chest:not(.open),.lit .bulb{animation:none}}
+@media(prefers-reduced-motion:reduce){.wheel,.chest:not(.open),.lit .bulb,.step.on,.card{animation:none}#snow{display:none}}
 </style>
 </head>
 <body>
@@ -109,6 +115,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="ticket">
     <h1>Шинэ жилийн урилга</h1>
     <div class="yr">2027</div>
+    <p class="qrcap">Өөр утсаар уншуулах бол:</p>
     <div id="qr"><p>QR ачаалж байна…</p></div>
     <p class="ask">Эрхэм та төлөвлөлтийн багийн хүн мөн бол дээрх QR-г уншуулна уу.</p>
     <p class="org">Тээврийн төлөвлөлт, засварын алба</p>
@@ -139,8 +146,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
         <text x="240" y="138" text-anchor="middle" dominant-baseline="middle" font-family="Unbounded, Nunito, sans-serif" font-weight="800" font-size="50" fill="#121110" transform="rotate(-4 240 128)">PLANNERS</text>
       </svg>
     </div>
-    <p class="hint" id="hint">Шар PLANNERS хэсгийг чирээд хоосон зайд нь оруулаарай.</p>
-    <button class="reset" id="reset">Дахин эхлэх</button>
+    <p class="hint" id="hint" aria-live="polite">Шар PLANNERS хэсгийг чирээд хоосон зайд нь оруулаарай.</p>
+    <button class="reset" id="reset" hidden>Дахин эхлэх</button>
   </div>
 </section>
 
@@ -152,8 +159,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="scene">
     <div class="stage" id="stage">
       <div class="ground"></div>
-      <svg class="tree" id="tree" viewBox="0 0 300 440" aria-label="Чихэр, жигнэмэгээр чимэглэсэн, гэрэлт цагирагтай шинэ жилийн мод"></svg>
-      <div class="truck" id="truck" aria-label="2025 оны T7H тээврийн машин"></div>
+      <svg class="tree" id="treeSvg" role="img" viewBox="0 0 300 440" aria-label="Чихэр, жигнэмэгээр чимэглэсэн, гэрэлт цагирагтай шинэ жилийн мод"></svg>
+      <div class="truck" id="truck" role="img" aria-label="2025 оны T7H тээврийн машин"></div>
     </div>
     <div class="chestbox">
       <button class="chest" id="chest" aria-label="Шидэт авдрыг нээх">
@@ -180,9 +187,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="card">
     <h2 id="lt">Урилга</h2>
     <p class="msg"><b>Эрхэм төлөвлөгч Таныг</b> 2026 онд стресс, бухимдлын хажуугаар хүлээсэн үүрэг хариуцлагадаа үнэнчээр, бүтээлчээр, чин сэтгэлээсээ ажилласан тул 2026 оны 12-р сарын 24-нд болох Шинэ жилийн баярт урьж байна.</p>
-    <div class="date"><span class="d">12.24</span><span class="l">2026 он<br>Шинэ жилийн баяр</span></div>
+    <div class="date"><span class="d">12.24</span><span class="l">2027 оныг<br>угтах баяр</span></div>
+    <p class="det" data-ev hidden></p>
     <p class="sign">Тээврийн төлөвлөлт, засварын алба</p>
-    <div class="row"><button class="cta" id="again">Дахин солиут буудах</button><button class="ghost" id="close">Мод руу буцах</button></div>
+    <div class="row"><button class="cta" id="again">Дахин салют буудах</button><button class="ghost" id="close">Мод руу буцах</button></div>
   </div>
 </div>
 
@@ -207,6 +215,7 @@ function show(n){
 function route(){
   const h = location.hash.slice(1);
   if (h === 'tree') show(3); else if (h === 'planners') show(2); else show(1);
+  scrollTo(0, 0);
 }
 
 /* ---------- QR ---------- */
@@ -220,6 +229,7 @@ function makeQR(){
   } catch (e) { box.innerHTML = ''; const p = document.createElement('p'); p.textContent = url; box.append(p); }
 }
 $('skip').onclick = () => { location.hash = 'planners'; };
+if (matchMedia('(pointer:coarse)').matches) $('skip').textContent = 'Урилга нээх →';
 
 /* ---------- one big PLANNERS piece that drops into the gap after WE ARE ---------- */
 function hint(t, c){ const h = $('hint'); h.textContent = t; h.className = 'hint ' + c; }
@@ -247,7 +257,7 @@ function setPc(){ pc.style.transform = `translate(${pos.x}px,${pos.y}px) rotate(
 function home(){
   if (solved) return;
   const sr = $('s2').querySelector('.pz').getBoundingClientRect(), ar = arena.getBoundingClientRect();
-  pos.x = (ar.left - sr.left) + Math.max(0, (ar.width - pc.offsetWidth) / 2) + Math.min(60, ar.width * .08);
+  pos.x = (ar.left - sr.left) + Math.max(0, (ar.width - pc.offsetWidth) / 2) + (ar.width > 600 ? Math.min(60, ar.width * .08) : 0);
   pos.y = (ar.top - sr.top) + (ar.height - pc.offsetHeight) / 2; pos.rot = -12;
   pc.classList.remove('moved'); setPc();
 }
@@ -255,23 +265,28 @@ function holeTarget(){
   const sr = $('s2').querySelector('.pz').getBoundingClientRect(), hr = hole.getBoundingClientRect();
   return { x: hr.left - sr.left + (hr.width - pc.offsetWidth) / 2, y: hr.top - sr.top + (hr.height - pc.offsetHeight) / 2 };
 }
-function buildPuzzle(){ requestAnimationFrame(home); }
+let prefetched = false;
+function buildPuzzle(){
+  requestAnimationFrame(home); armNudge();
+  if (!prefetched) { prefetched = true; for (const u of ['ar.html','scene3d.js','lib/three.module.min.js','lib/mindar/mindar-image-three.prod.js','card.mind','card-thumb.webp']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.append(l); } }
+}
 const pro = new ResizeObserver(() => { if (solved) { const t = holeTarget(); pos.x = t.x; pos.y = t.y; setPc(); } else if (!dragSt) home(); });
 pro.observe(document.body);
 function snapIn(){
   const t = holeTarget();
-  solved = true; pc.classList.add('fly', 'moved');
+  solved = true; clearTimeout(nudgeT); pc.classList.add('fly', 'moved'); $('reset').hidden = true;
   pos.x = t.x; pos.y = t.y; pos.rot = 0; setPc();
   setTimeout(() => {
     pc.classList.remove('fly'); pc.classList.add('done');
-    hint('WE ARE PLANNERS! Урилга нээгдэж байна…', 'good');
+    hint('WE ARE PLANNERS! Сайн байна. Одоо урилгын картаа бэлдээрэй…', 'good'); $('s2').classList.add('solved');
     const r = hole.getBoundingClientRect();
     burst((r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight, 110);
-    setTimeout(() => { location.href = 'ar.html'; }, 1900);
+    setTimeout(() => { location.href = 'ar.html'; }, reduce ? 1800 : 2800);
   }, 560);
 }
 pc.addEventListener('pointerdown', e => {
   if (solved) return;
+  clearTimeout(nudgeT);
   dragSt = { x: e.clientX, y: e.clientY, px: pos.x, py: pos.y, moved: 0 };
   pc.setPointerCapture(e.pointerId); pc.classList.add('drag'); pc.classList.remove('fly'); e.preventDefault();
 });
@@ -286,20 +301,33 @@ const drop = () => {
   if (!dragSt) return;
   const tap = dragSt.moved < 6; dragSt = null; pc.classList.remove('drag');
   const t = holeTarget();
-  if (tap) { hint('Чирээд хоосон зайд нь оруулаарай. Хүлээ, туслая…', ''); setTimeout(snapIn, 350); return; }
+  if (tap) {
+    taps++;
+    if (taps >= 2) { hint('За за, туслая…', ''); setTimeout(snapIn, 300); return; }
+    nudge(); hint('Товшоод биш, чирээд дээрх хоосон зайд оруулаарай ↑', ''); return;
+  }
   if (Math.hypot(pos.x - t.x, pos.y - t.y) < pc.offsetWidth * .35) snapIn();
-  else { pc.classList.add('fly'); home(); hint('Арай ойртуулаад хоосон зайд нь тавиарай!', 'err'); }
+  else { pc.classList.add('fly'); home(); hint('Арай ойртуулаад хоосон зайд нь тавиарай!', 'err'); $('reset').hidden = false; }
 };
 pc.addEventListener('pointerup', drop); pc.addEventListener('pointercancel', drop);
 pc.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !solved) { e.preventDefault(); snapIn(); } });
-$('reset').onclick = () => { if (!solved) { pc.classList.add('fly'); home(); hint('Шар PLANNERS хэсгийг чирээд хоосон зайд нь оруулаарай.', ''); } };
+$('reset').onclick = () => { if (!solved) { pc.classList.add('fly'); home(); hint('Шар PLANNERS хэсгийг чирээд хоосон зайд нь оруулаарай.', ''); $('reset').hidden = true; } };
+/* show the way: the piece leans toward the gap and slides back */
+let taps = 0, nudgeT = 0;
+function nudge(){
+  if (solved || dragSt) return;
+  const t = holeTarget(), hx = pos.x, hy = pos.y;
+  pc.classList.add('fly'); pos.x = hx + (t.x - hx) * .35; pos.y = hy + (t.y - hy) * .35; pos.rot = -6; setPc();
+  setTimeout(() => { if (!solved && !dragSt) home(); }, 600);
+}
+function armNudge(){ clearTimeout(nudgeT); if (reduce) return; nudgeT = setTimeout(function again(){ if (solved || state.step !== 2) return; if (!dragSt) nudge(); nudgeT = setTimeout(again, 4500); }, 3000); }
 
 /* ---------- tree ---------- */
-drawTreeArt($('tree'));
+drawTreeArt($('treeSvg'));
 
 /* ---------- T7H truck climbing the spiral road ---------- */
 {
-  const tr = $('truck'), st = $('stage'), tree = $('tree');
+  const tr = $('truck'), st = $('stage'), tree = $('treeSvg');
   tr.innerHTML = T7H_SVG;
   const t0 = performance.now(), PERIOD = reduce ? 40000 : 16000;
   function loop(now){
@@ -331,10 +359,13 @@ function openChest(){
   if (!ch.classList.contains('open')) { ch.classList.add('open'); state.opened = true; }
   const r = ch.getBoundingClientRect();
   burst((r.left + r.width/2) / innerWidth, (r.top + r.height*.4) / innerHeight, 120);
-  setTimeout(() => { $('letter').classList.add('on'); cannons(); rain(7000); $('close').focus(); }, 800);
+  const cd = $('letter').querySelector('.card');
+  cd.style.setProperty('--fx', ((r.left + r.width/2) - innerWidth/2).toFixed(0) + 'px');
+  cd.style.setProperty('--fy', ((r.top + r.height*.4) - innerHeight/2).toFixed(0) + 'px');
+  setTimeout(() => { $('letter').classList.add('on'); cannons(); rain(2500); $('close').focus(); }, reduce ? 300 : 1600);
 }
 $('chest').onclick = openChest; $('openBtn').onclick = openChest;
-$('again').onclick = () => { cannons(); rain(5000); };
+$('again').onclick = () => { cannons(); rain(2500); };
 $('close').onclick = () => $('letter').classList.remove('on');
 $('letter').onclick = e => { if (e.target.id === 'letter') $('letter').classList.remove('on'); };
 addEventListener('keydown', e => { if (e.key === 'Escape') $('letter').classList.remove('on'); });
@@ -344,7 +375,7 @@ const sc = $('snow'), sx = sc.getContext('2d');
 const fc = $('fx'), fx = fc.getContext('2d');
 function size(){ const d = devicePixelRatio || 1; for (const [c,x] of [[sc,sx],[fc,fx]]) { c.width = innerWidth*d; c.height = innerHeight*d; x.setTransform(d,0,0,d,0,0); } }
 const ro = new ResizeObserver(size); ro.observe(document.body); size();
-const flakes = Array.from({length: reduce ? 30 : 110}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
+const flakes = Array.from({length: reduce ? 0 : 110}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
 
 /* ---------- confetti ---------- */
 const COL = ['#f6b400','#f6b400','#ffd24a','#c8a97a','#e6d3b3','#f5efe4','#121110'];
@@ -353,18 +384,18 @@ function piece(x, y, vx, vy, kind){
   return {x, y, vx, vy, kind, a: Math.random()*6, va: (Math.random()-.5)*.3, w: 6 + Math.random()*6, h: kind === 'rib' ? 26 + Math.random()*20 : 4 + Math.random()*6, c: COL[Math.random()*COL.length|0], ph: Math.random()*6, life: 0};
 }
 function burst(fxp, fyp, n){
-  if (reduce) n = Math.round(n/4);
+  if (reduce) n = Math.min(10, n);
   const x = fxp*innerWidth, y = fyp*innerHeight;
   for (let i = 0; i < n; i++) { const a = Math.random()*Math.PI*2, s = 3 + Math.random()*7; parts.push(piece(x, y, Math.cos(a)*s, Math.sin(a)*s - 4, Math.random() < .2 ? 'rib' : 'sq')); }
 }
 function cannons(){
-  const n = reduce ? 40 : 160;
+  const n = reduce ? 5 : 160;
   for (const side of [0, 1]) for (let i = 0; i < n; i++) {
     const a = (side ? -Math.PI*.68 : -Math.PI*.32) + (Math.random()-.5)*.5, s = 12 + Math.random()*10;
     parts.push(piece(side ? innerWidth : 0, innerHeight, Math.cos(a)*s, Math.sin(a)*s, Math.random() < .25 ? 'rib' : 'sq'));
   }
 }
-function rain(ms){ rainUntil = performance.now() + (reduce ? ms/3 : ms); }
+function rain(ms){ if (!reduce) rainUntil = performance.now() + ms; }
 
 function frame(now){
   const W = innerWidth, H = innerHeight;
@@ -399,6 +430,7 @@ window.claude?.hot?.snapshot?.(() => state);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
+<script src="event.js"></script>
 <script src="music.js"></script>
 </body>
 </html>
