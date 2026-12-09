@@ -376,7 +376,7 @@ const ro = new ResizeObserver(size); ro.observe(document.body); size();
 const flakes = Array.from({length: reduce ? 0 : 110}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.4 + .6, v: Math.random()*.4 + .2, p: Math.random()*6}));
 
 /* ---------- confetti ---------- */
-const COL = ['#f6b400','#f6b400','#ffd24a','#c8a97a','#e6d3b3','#f5efe4','#121110'];
+const COL = ['#f6b400','#ffd24a','#a51c2e','#d8404f','#1f6b4c','#c8a97a','#f5efe4'];
 let parts = [], rainUntil = 0;
 function piece(x, y, vx, vy, kind){
   return {x, y, vx, vy, kind, a: Math.random()*6, va: (Math.random()-.5)*.3, w: 6 + Math.random()*6, h: kind === 'rib' ? 26 + Math.random()*20 : 4 + Math.random()*6, c: COL[Math.random()*COL.length|0], ph: Math.random()*6, life: 0};

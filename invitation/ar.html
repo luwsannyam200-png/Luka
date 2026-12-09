@@ -214,7 +214,7 @@ addEventListener('hashchange', () => { if (location.hash === '#preview') $('noca
 const fc = $('fx'), fx = fc.getContext('2d');
 const sizeFx = () => { const d = devicePixelRatio || 1; fc.width = innerWidth * d; fc.height = innerHeight * d; fx.setTransform(d, 0, 0, d, 0, 0); };
 const fro = new ResizeObserver(sizeFx); fro.observe(document.body); sizeFx();
-const COL = ['#f6b400', '#f6b400', '#ffd24a', '#c8a97a', '#e6d3b3', '#f5efe4', '#121110'];
+const COL = ['#f6b400', '#ffd24a', '#a51c2e', '#d8404f', '#1f6b4c', '#c8a97a', '#f5efe4'];
 let parts = [], rainUntil = 0;
 const piece = (x, y, vx, vy, kind) => ({ x, y, vx, vy, kind, a: Math.random() * 6, va: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, h: kind === 'rib' ? 26 + Math.random() * 20 : 4 + Math.random() * 6, c: COL[Math.random() * COL.length | 0], ph: Math.random() * 6, life: 0 });
 function cannons() {
