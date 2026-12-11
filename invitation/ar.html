@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Төлөвлөгчдийн AR урилга</title>
+<title>Төлөвлөгчдийн шинэ жилийн урилга</title>
 <meta name="claude:search" content="Augmented reality New Year invitation. Point a phone camera at the printed invitation card and a 3D Christmas tree with glowing candy-stripe rings appears on it, a T7H dump truck climbs a spiral road around the tree, and tapping the magic chest opens it with confetti and shows the invitation text. A 3D view without the camera is also offered.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="letter.css">
@@ -52,7 +52,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <div id="view"></div>
 <div class="aim" id="aim" hidden><div></div></div>
 
-<section class="sheet" id="start">
+<section class="sheet" id="start" hidden>
   <div class="box">
     <img class="thumb" src="card-thumb.webp" width="400" height="567" alt="Хэвлэсэн урилгын карт: шинэ жилийн мод, T7H машин, шидэт авдар">
     <h1>Урилгын картаа гартаа бариарай</h1>
@@ -101,7 +101,6 @@ const $ = (id) => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let inv = null, cam = null, dom = null, started = false;
 if (/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|KAKAOTALK/i.test(navigator.userAgent)) $('iab').hidden = false;
-for (const u of ['lib/mindar/mindar-image-three.prod.js', 'card.mind']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.append(l); }
 function showLetter() { const l = $('letter'); l.classList.add('on'); l.querySelector('.card').scrollTop = 0; $('close').focus({ preventScroll: true }); }
 function hideLetter() { $('letter').classList.remove('on'); }
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('letter').classList.contains('on')) $('close').click(); });
@@ -177,15 +176,12 @@ $('nocam').onclick = async () => {
     inv = await createInviteScene();
   } catch (e) { console.error(e); location.href = 'index.html#tree'; return; }
   started = true; track('ar-3d');
-  $('start').hidden = true;
+  $('start').hidden = true; window.envCam?.start();
   renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
   $('view').append(renderer.domElement);
   const scene = new THREE.Scene(); scene.background = null;
   lights(scene);
-  const tex = new THREE.TextureLoader().load('card.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1700 / 1200), new THREE.MeshStandardMaterial({ map: tex, roughness: .8 }));
-  card.rotation.x = -Math.PI / 2; scene.add(card);
-  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x2a1c0a, roughness: .9, transparent: true, opacity: .55 }));
+  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x3a2810, roughness: .9, transparent: true, opacity: .7 }));
   table.rotation.x = -Math.PI / 2; table.position.y = -.002; scene.add(table);
   scene.add(inv.root); window.inviteScene = inv;
   cam = new THREE.PerspectiveCamera(42, 1, .01, 20);
@@ -209,8 +205,8 @@ $('nocam').onclick = async () => {
     inv.update(dt, clock.elapsedTime); renderer.render(scene, cam);
   });
 };
-if (location.hash === '#preview') $('nocam').click();
-addEventListener('hashchange', () => { if (location.hash === '#preview') $('nocam').click(); });
+// the invitation is sent as a link, so there is no printed card: open the 3D view straight away
+$('nocam').click();
 
 /* ---------- 2D confetti over everything ---------- */
 const fc = $('fx'), fx = fc.getContext('2d');
@@ -245,6 +241,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 </script>
 <script src="bokeh.js"></script>
+<script src="env.js"></script>
 <script src="event.js"></script>
 <script src="music.js"></script>
 </body>

@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Төлөвлөгчдийн шинэ жилийн урилга</title>
-<meta name="claude:search" content="Interactive New Year party invitation for a planning team. It opens with a QR code to scan, then a puzzle where one big glossy yellow jigsaw piece reading PLANNERS is dragged into the piece-shaped gap after WE ARE. Solving it opens an augmented reality view where the printed card comes alive, with a 3D version also available, and a 2D scene that lights up a tall candy-decorated Christmas tree wrapped by a glowing candy-striped spiral road on which a T7H dump truck climbs up and down, and a magic chest that opens to reveal the invitation with confetti and falling paper.">
+<meta name="description" content="WE ARE PLANNERS ✦ Пазлаа эвлүүлээд шидэт авдраа нээгээрэй. Тээврийн төлөвлөлт, засварын алба · 12.24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Эрхэм төлөвлөгч Танд урилга ирлээ ✦">
+<meta property="og:description" content="WE ARE PLANNERS ✦ Пазлаа эвлүүлээд шидэт авдраа нээгээрэй. Тээврийн төлөвлөлт, засварын алба · 2026.12.24">
+<meta property="og:image" content="https://luwsannyam200-png.github.io/Luka/invitation/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://luwsannyam200-png.github.io/Luka/invitation/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#463010">
+<meta name="claude:search" content="Interactive New Year party invitation for a planning team. It opens with a puzzle where one big glossy yellow jigsaw piece reading PLANNERS is dragged into the piece-shaped gap after WE ARE. Solving it opens an augmented reality view where the printed card comes alive, with a 3D version also available, and a 2D scene that lights up a tall candy-decorated Christmas tree wrapped by a glowing candy-striped spiral road on which a T7H dump truck climbs up and down, and a magic chest that opens to reveal the invitation with confetti and falling paper.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="letter.css">
 <style>
 /* VOICE occasion: calm, minimal, festive for colleagues
    IDEA a winter night at the mine: the planners' tree wrapped by a spiral haul road, a T7H truck climbing it, a treasure chest holding the invitation
-   PICTURE lit tree with orbiting yellow dump truck; chest beside it; QR ticket and a single PLANNERS jigsaw piece that fills the gap after WE ARE
+   PICTURE lit tree with orbiting yellow dump truck; chest beside it; a single PLANNERS jigsaw piece that fills the gap after WE ARE
    COLOUR warm golden bokeh night (#463010 to #1f1405) background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded (display) + Nunito (text), both with Cyrillic
    LAYOUT one screen per step; tree+chest side by side on laptop, stacked on phone */
@@ -27,21 +37,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .step.on{display:flex;animation:fadein .7s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .org{color:var(--mut);font-size:14px;font-weight:600;text-align:center}
-/* step 1: QR ticket */
-.ticket{width:min(420px,100%);background:var(--snow);color:#121110;border-radius:22px;padding:28px 26px 24px;text-align:center;position:relative;box-shadow:0 18px 0 -8px #8c6f47}
-.ticket::before,.ticket::after{content:"";position:absolute;top:62%;width:26px;height:26px;border-radius:50%;background:var(--bg)}
-.ticket::before{left:-13px}.ticket::after{right:-13px}
-.ticket h1{font-size:clamp(24px,6vw,30px);color:#121110}
-.ticket .yr{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;color:#1c1a17;margin:6px 0 18px}
-#qr{width:min(260px,72vw);aspect-ratio:1;margin:0 auto;padding:12px;background:#fff;border-radius:14px;border:3px solid #1c1a17;display:grid;place-items:center}
-#qr svg{width:100%;height:100%;display:block}
-#qr p{font-size:13px;margin:0;overflow-wrap:anywhere}
-.ticket .ask{font-size:17px;font-weight:700;margin:22px 0 4px;border-top:2px dashed #c8a97a;padding-top:18px}
-.ticket .org{color:#8c6f47}
-.skip{margin-top:22px;background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;min-height:44px}
-.qrcap{display:none;font-size:13px;color:#8c6f47;margin:0 0 6px}
-#s1{padding-top:max(72px,env(safe-area-inset-top))}
-@media(pointer:coarse){#s1 .skip{order:-1;margin:0 0 22px;background:var(--yel);color:#121110;text-decoration:none;border-radius:999px;padding:14px 30px;min-height:52px;font-size:18px;font-weight:800;box-shadow:0 4px 0 #8a6500}#s1 #qr{width:min(170px,46vw)}#s1 .qrcap{display:block}#s1 .ask{font-size:15px}}
 /* step 2: puzzle */
 #s2{--hw:min(360px,80vw);overflow:hidden}
 .pz{width:min(820px,100%);text-align:center;position:relative;z-index:1}
@@ -106,18 +101,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </head>
 <body>
 <canvas id="snow"></canvas>
-
-<section class="step" id="s1" aria-label="QR">
-  <div class="ticket">
-    <h1>Шинэ жилийн урилга</h1>
-    <div class="yr">2027</div>
-    <p class="qrcap">Өөр утсаар уншуулах бол:</p>
-    <div id="qr"><p>QR ачаалж байна…</p></div>
-    <p class="ask">Эрхэм та төлөвлөлтийн багийн хүн мөн бол дээрх QR-г уншуулна уу.</p>
-    <p class="org">Тээврийн төлөвлөлт, засварын алба</p>
-  </div>
-  <button class="skip" id="skip">Энэ төхөөрөмж дээр нээх</button>
-</section>
 
 <section class="step" id="s2" aria-label="Нууц үг">
   <svg id="board" aria-hidden="true"></svg>
@@ -201,42 +184,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 <canvas id="fx"></canvas>
 <script src="stats.js"></script>
-<script src="qrcode.js"></script>
 <script src="tree-art.js"></script>
 <script>
 {
-// After sharing the page, put its link here so the printed QR always points to it.
-const SHARE_URL = 'https://luwsannyam200-png.github.io/Luka/invitation/';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
-let state = {step: 1, opened: false};
+let state = {step: 2, opened: false};
 
 /* ---------- steps ---------- */
 function show(n){
   state.step = n;
-  for (const i of [1,2,3]) $('s'+i).classList.toggle('on', i === n);
+  for (const i of [2,3]) $('s'+i).classList.toggle('on', i === n);
   if (n === 3) setTimeout(() => $('stage').classList.add('lit'), 500);
   if (n === 2) buildPuzzle();
   if (n === 2 || n === 3) window.envCam?.start(); else window.envCam?.stop();
 }
 function route(){
   const h = location.hash.slice(1);
-  if (h === 'tree') show(3); else if (h === 'planners') show(2); else show(1);
+  if (h === 'tree') show(3); else show(2);
   scrollTo(0, 0);
 }
 
-/* ---------- QR ---------- */
-function makeQR(){
-  const base = SHARE_URL || location.href.split('#')[0];
-  const url = base + '#planners';
-  const box = $('qr');
-  try {
-    const q = qrcode(0, 'M'); q.addData(url); q.make();
-    box.innerHTML = q.createSvgTag({cellSize: 4, margin: 0, scalable: true});
-  } catch (e) { box.innerHTML = ''; const p = document.createElement('p'); p.textContent = url; box.append(p); }
-}
-$('skip').onclick = () => { location.hash = 'planners'; };
-if (matchMedia('(pointer:coarse)').matches) $('skip').textContent = 'Урилга нээх →';
 
 /* ---------- one big PLANNERS piece that drops into the gap after WE ARE ---------- */
 function hint(t, c){ const h = $('hint'); h.textContent = t; h.className = 'hint ' + c; }
@@ -306,7 +274,7 @@ function drawBoard(){
 }
 function buildPuzzle(){
   requestAnimationFrame(() => { home(); drawBoard(); }); armNudge();
-  if (!prefetched) { prefetched = true; for (const u of ['ar.html','scene3d.js','lib/three.module.min.js','lib/mindar/mindar-image-three.prod.js','card.mind','card-thumb.webp']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.append(l); } }
+  if (!prefetched) { prefetched = true; for (const u of ['ar.html','scene3d.js','lib/three.module.min.js']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.append(l); } }
 }
 const pro = new ResizeObserver(() => { if (state.step === 2) drawBoard(); if (solved) { const t = holeTarget(); pos.x = t.x; pos.y = t.y; setPc(); } else if (!dragSt) home(); });
 pro.observe(document.body);
@@ -319,7 +287,7 @@ function snapIn(){
     hint('WE ARE PLANNERS! Сайн байна. Одоо урилгын картаа бэлдээрэй…', 'good'); $('s2').classList.add('solved'); track('puzzle-solved');
     const r = hole.getBoundingClientRect();
     burst((r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight, 110);
-    setTimeout(() => { window.envCam?.stop(); location.href = 'ar.html'; }, reduce ? 1800 : 2800);
+    setTimeout(() => { window.envCam?.stop(); location.href = 'ar.html#preview'; }, reduce ? 1800 : 2800);
   }, 560);
 }
 pc.addEventListener('pointerdown', e => {
@@ -459,7 +427,6 @@ requestAnimationFrame(frame);
 
 /* ---------- boot ---------- */
 function start(d){
-  makeQR();
   addEventListener('hashchange', route);
   route();
   if (d && d.opened && state.step === 3) $('chest').classList.add('open');
