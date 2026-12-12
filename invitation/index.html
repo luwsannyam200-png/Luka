@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://luwsannyam200-png.github.io/Luka/invitation/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#463010">
+<meta name="theme-color" content="#8e0b1e">
 <meta name="claude:search" content="Interactive New Year party invitation for a planning team. It opens with a puzzle where one big glossy yellow jigsaw piece reading PLANNERS is dragged into the piece-shaped gap after WE ARE. Solving it opens an augmented reality view where the printed card comes alive, with a 3D version also available, and a 2D scene that lights up a tall candy-decorated Christmas tree wrapped by a glowing candy-striped spiral road on which a T7H dump truck climbs up and down, and a magic chest that opens to reveal the invitation with confetti and falling paper.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="letter.css">
@@ -21,13 +21,13 @@
 /* VOICE occasion: calm, minimal, festive for colleagues
    IDEA a winter night at the mine: the planners' tree wrapped by a spiral haul road, a T7H truck climbing it, a treasure chest holding the invitation
    PICTURE lit tree with orbiting yellow dump truck; chest beside it; a single PLANNERS jigsaw piece that fills the gap after WE ARE
-   COLOUR warm golden bokeh night (#463010 to #1f1405) background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
+   COLOUR red velvet (#c8172f to #3a0309) background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded (display) + Nunito (text), both with Cyrillic
    LAYOUT one screen per step; tree+chest side by side on laptop, stacked on phone */
-:root{color-scheme:dark;--bg:#3a2810;--bg2:#5a3e16;--ink:#fff8ea;--mut:#f0dcb0;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
+:root{color-scheme:dark;--bg:#7a0a19;--bg2:#8e0b1e;--ink:#fff8ea;--mut:#f0dcb0;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(70% 45% at 15% 5%,rgba(255,214,130,.38),transparent 70%),radial-gradient(55% 40% at 90% 28%,rgba(255,190,90,.26),transparent 70%),radial-gradient(80% 50% at 50% 100%,rgba(255,200,110,.16),transparent 70%),radial-gradient(130% 100% at 50% 35%,#6b4a1a 0%,#463010 45%,#1f1405 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(70% 45% at 15% 5%,rgba(255,170,120,.30),transparent 70%),radial-gradient(55% 40% at 90% 28%,rgba(255,140,100,.20),transparent 70%),radial-gradient(130% 100% at 50% 38%,#c8172f 0%,#8e0b1e 45%,#3a0309 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.disp{font-family:Unbounded,Nunito,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -92,7 +92,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @keyframes wob{0%,80%,100%{transform:none}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
 .cta{background:var(--yel);color:#121110;border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:44px;box-shadow:0 4px 0 #8a6500}
 /* letter */
-.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:rgba(20,12,4,.55)}
+.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:rgba(40,2,8,.55)}
 .letter.on{display:grid}
 .ghost{background:none;border:2px solid #1c1a17;color:#1c1a17;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
 @media(max-width:700px){.scene{grid-template-columns:minmax(0,1fr)}.chestbox{padding-bottom:0}.chest{width:min(190px,60vw)}}
@@ -106,7 +106,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <svg id="board" aria-hidden="true"></svg>
   <div class="pz">
     <p class="org">Зөвхөн төлөвлөгчид нэвтэрнэ</p>
-    <div class="line"><h1 class="we">WE ARE</h1><div class="hole" id="hole"><svg viewBox="0 0 480 240" aria-hidden="true"><defs><filter id="inset" x="-10%" y="-10%" width="120%" height="120%"><feOffset dx="0" dy="6"/><feGaussianBlur stdDeviation="6" result="b"/><feComposite in="SourceGraphic" in2="b" operator="arithmetic" k2="1" k3="-.7"/></filter></defs><path id="holePath" fill="#1c1205" fill-opacity=".85" stroke="rgba(255,230,180,.55)" stroke-width="3" filter="url(#inset)"/></svg></div></div>
+    <div class="line"><h1 class="we">WE ARE</h1><div class="hole" id="hole"><svg viewBox="0 0 480 240" aria-hidden="true"><defs><filter id="inset" x="-10%" y="-10%" width="120%" height="120%"><feOffset dx="0" dy="6"/><feGaussianBlur stdDeviation="6" result="b"/><feComposite in="SourceGraphic" in2="b" operator="arithmetic" k2="1" k3="-.7"/></filter></defs><path id="holePath" fill="#2a0207" fill-opacity=".85" stroke="rgba(255,230,180,.55)" stroke-width="3" filter="url(#inset)"/></svg></div></div>
     <div class="arena" id="arena"></div>
     <div class="pc" id="pc" role="button" tabindex="0" aria-label="PLANNERS хэсгийг хоосон зайд нь оруулах">
       <svg viewBox="0 0 480 240" aria-hidden="true">

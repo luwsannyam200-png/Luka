@@ -10,12 +10,12 @@
 <style>
 /* VOICE festive, playful; IDEA the printed card comes alive on the table
    PICTURE the live camera (or 3D table view) with the tree, truck and chest
-   COLOUR warm golden bokeh night background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
+   COLOUR red velvet background, energy yellow #f6b400, tan #c8a97a, cream #f5efe4
    TYPE Unbounded + Nunito; LAYOUT full-screen view, one hint bar at the bottom, one start sheet */
-:root{color-scheme:dark;--bg:#3a2810;--ink:#fff8ea;--mut:#f0dcb0;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
+:root{color-scheme:dark;--bg:#7a0a19;--ink:#fff8ea;--mut:#f0dcb0;--red:#f6b400;--yel:#f6b400;--gold:#ffd24a;--snow:#f5efe4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:radial-gradient(70% 45% at 15% 5%,rgba(255,214,130,.38),transparent 70%),radial-gradient(55% 40% at 90% 28%,rgba(255,190,90,.26),transparent 70%),radial-gradient(80% 50% at 50% 100%,rgba(255,200,110,.16),transparent 70%),radial-gradient(130% 100% at 50% 35%,#6b4a1a 0%,#463010 45%,#1f1405 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+body{background:radial-gradient(70% 45% at 15% 5%,rgba(255,170,120,.30),transparent 70%),radial-gradient(55% 40% at 90% 28%,rgba(255,140,100,.20),transparent 70%),radial-gradient(130% 100% at 50% 38%,#c8172f 0%,#8e0b1e 45%,#3a0309 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
 h1,h2{font-family:Unbounded,Nunito,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -34,14 +34,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .cta{background:var(--yel);color:#121110;border:0;border-radius:999px;padding:13px 26px;font-weight:800;min-height:48px;box-shadow:0 4px 0 #8a6500}
 .ghost{background:none;border:2px solid #8c6f47;color:var(--snow);border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700}
 .err{color:#f6b400!important;font-weight:700}
-.hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(20,12,4,0),rgba(20,12,4,.75) 35%,rgba(20,12,4,.95))}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(40,2,8,0),rgba(40,2,8,.75) 35%,rgba(40,2,8,.95))}
 .hud[hidden]{display:none}
 .hint{width:100%;text-align:center;font-weight:800;text-shadow:0 2px 6px #000}
 .aim{position:fixed;inset:0;z-index:10;display:grid;place-items:center;pointer-events:none}
 .aim[hidden]{display:none}
 .aim div{width:min(62vw,300px);aspect-ratio:1200/1700;border:3px dashed rgba(255,255,255,.85);border-radius:18px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.04);border-color:var(--gold)}}
-.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:rgba(20,12,4,.55)}
+.letter{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:rgba(40,2,8,.55)}
 .letter.on{display:grid}
 @media(prefers-reduced-motion:reduce){.aim div{animation:none}}
 </style>
@@ -181,7 +181,7 @@ $('nocam').onclick = async () => {
   $('view').append(renderer.domElement);
   const scene = new THREE.Scene(); scene.background = null;
   lights(scene);
-  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x3a2810, roughness: .9, transparent: true, opacity: .7 }));
+  const table = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: 0x5a0712, roughness: .9, transparent: true, opacity: .7 }));
   table.rotation.x = -Math.PI / 2; table.position.y = -.002; scene.add(table);
   scene.add(inv.root); window.inviteScene = inv;
   cam = new THREE.PerspectiveCamera(42, 1, .01, 20);

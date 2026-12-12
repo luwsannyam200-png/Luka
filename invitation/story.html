@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шинэ жилийн урилга · Story</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* A 1080x1920 Story invitation (Instagram / Facebook / Messenger story), drawn on one canvas.
+   Red velvet night, a realistic lit Christmas tree with colourful light strings, the planners' T7H at its foot.
+   Opened normally it plays live; story.html?render lets a script draw any moment with window.draw(t). */
+html,body{margin:0;height:100%;background:#2a0207}
+body{display:grid;place-items:center}
+canvas{height:100vh;width:auto;max-width:100vw;aspect-ratio:9/16;display:block}
+@media(max-aspect-ratio:9/16){canvas{width:100vw;height:auto}}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920" aria-label="Шинэ жилийн урилга: гэрэлтсэн гацуур мод, Тээврийн төлөвлөлт, засварын алба, 12-р сарын 24"></canvas>
+<script src="tree-art.js"></script>
+<script>
+const W = 1080, H = 1920, DUR = 12;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* seeded random so every frame of the video is the same picture */
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+const mix = (c1, c2, t) => `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], t))).join(',')})`;
+
+/* ---------- tree geometry ---------- */
+const CX = 540, TOP = 660, BASE = 1330, TH = BASE - TOP, MAXW = 320, TIERS = 7;
+function halfW(y){
+  const u = clamp((y - TOP) / TH), tp = (u * TIERS) % 1;
+  return MAXW * Math.pow(u, .92) * (.7 + .3 * tp) + 10;
+}
+
+/* ---------- the still tree, drawn once ---------- */
+const tree = document.createElement('canvas'); tree.width = W; tree.height = H;
+function buildTree(){
+  const t = tree.getContext('2d'), R = rng(7);
+  // trunk
+  t.fillStyle = '#3b2412'; t.fillRect(CX - 26, BASE - 30, 52, 70);
+  // needle clusters, back (dark) to front (light)
+  const dark = [9, 46, 26], mid = [24, 104, 52], light = [92, 160, 78];
+  const N = 16000;
+  for (let k = 0; k < N; k++) {
+    const depth = k / N;
+    const y = TOP + TH * Math.sqrt(R());
+    const w = halfW(y), xo = (R() * 2 - 1) * w, x = CX + xo;
+    const edge = Math.abs(xo) / w, tp = (((y - TOP) / TH) * TIERS) % 1;
+    let shade = clamp(depth * .7 + tp * .25 + (xo < 0 ? .12 : -.05) - (1 - edge) * .1 + (R() - .5) * .2);
+    t.strokeStyle = shade < .5 ? mix(dark, mid, shade * 2) : mix(mid, light, (shade - .5) * 2);
+    t.lineWidth = 2 + R() * 1.4; t.lineCap = 'round'; t.globalAlpha = .9;
+    const out = Math.sign(xo || 1) * (.4 + edge * .9), n = 5 + (R() * 3 | 0);
+    for (let i = 0; i < n; i++) {
+      const a = Math.atan2(.55 + R() * .5, out) + (R() - .5) * 1.1, L = 9 + R() * 14;
+      t.beginPath(); t.moveTo(x, y); t.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); t.stroke();
+    }
+  }
+  t.globalAlpha = 1;
+  // light from the upper left, shadow on the right, darker core
+  t.globalCompositeOperation = 'source-atop';
+  let gr = t.createLinearGradient(CX - MAXW, 0, CX + MAXW, 0);
+  gr.addColorStop(0, 'rgba(255,240,200,.10)'); gr.addColorStop(.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,10,5,.38)');
+  t.fillStyle = gr; t.fillRect(0, 0, W, H);
+  gr = t.createRadialGradient(CX, BASE - 120, 20, CX, BASE - 200, 420);
+  gr.addColorStop(0, 'rgba(0,8,4,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  t.fillStyle = gr; t.fillRect(0, 0, W, H);
+  t.globalCompositeOperation = 'source-over';
+  // a dusting of snow on the tier edges
+  for (let i = 1; i <= TIERS; i++) {
+    const yT = TOP + TH * (i / TIERS) - 6;
+    const w = halfW(yT - 1);
+    for (let k = 0; k < 70; k++) {
+      const s = R() * 2 - 1, x = CX + s * w * .95, y = yT - Math.abs(s) * 10 - R() * 16 + 4;
+      t.fillStyle = `rgba(255,255,255,${.55 + R() * .4})`;
+      t.beginPath(); t.ellipse(x, y, 4 + R() * 7, 2 + R() * 2.5, (R() - .5) * .6, 0, 7); t.fill();
+    }
+  }
+  // baubles
+  const COLS = [['#fff2c2', '#e8b923', '#7a5a06'], ['#ffffff', '#cfd6de', '#6f7a86'], ['#ffd0d6', '#d61f35', '#5e0612'], ['#cfe1ff', '#2a5bd7', '#0d2463'], ['#fff6e6', '#f2e6c8', '#8c7a55']];
+  const placed = [];
+  for (let tries = 0; placed.length < 30 && tries < 2000; tries++) {
+    const y = TOP + 60 + (TH - 90) * Math.sqrt(R()), w = halfW(y) * .82, x = CX + (R() * 2 - 1) * w, r = 12 + R() * 9;
+    if (placed.some((p) => Math.hypot(p.x - x, p.y - y) < p.r + r + 26)) continue;
+    placed.push({ x, y, r });
+    const [hi, base, lo] = COLS[placed.length % COLS.length];
+    t.strokeStyle = 'rgba(230,200,120,.6)'; t.lineWidth = 1.2; t.beginPath(); t.moveTo(x, y - r - 12); t.lineTo(x, y - r); t.stroke();
+    t.fillStyle = '#c9a24a'; t.fillRect(x - 4, y - r - 4, 8, 6);
+    const b = t.createRadialGradient(x - r * .4, y - r * .45, r * .1, x, y, r * 1.05);
+    b.addColorStop(0, hi); b.addColorStop(.45, base); b.addColorStop(1, lo);
+    t.fillStyle = b; t.beginPath(); t.arc(x, y, r, 0, 7); t.fill();
+    t.fillStyle = 'rgba(255,255,255,.75)'; t.beginPath(); t.ellipse(x - r * .38, y - r * .42, r * .22, r * .13, -.6, 0, 7); t.fill();
+  }
+}
+
+/* ---------- light strings ---------- */
+const LIGHT_COLS = ['#fff1c9', '#ff4d5e', '#ffd24a', '#4fb3ff', '#7dff9c', '#ff86d4', '#fff1c9', '#ffb347'];
+const bulbs = [], wires = [];
+function buildLights(){
+  const R = rng(21);
+  // drooping strings across the front, top to bottom
+  const strings = 8;
+  for (let s = 0; s < strings; s++) {
+    const ya = TOP + 50 + s * (TH - 80) / strings, yb = ya + 70, sag = 26 + s * 4, dir = s % 2 ? 1 : -1;
+    const pts = [];
+    for (let k = 0; k <= 60; k++) {
+      const u = k / 60, y = lerp(ya, yb, u) + sag * Math.sin(Math.PI * u), w = halfW(y) * .96;
+      pts.push([CX + dir * (2 * u - 1) * w, y]);
+    }
+    wires.push(pts);
+    let acc = 0, step = 30 + (s < 3 ? -6 : 0);
+    for (let k = 1; k < pts.length; k++) {
+      acc += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+      if (acc >= step) { acc = 0; bulbs.push({ x: pts[k][0], y: pts[k][1] + 3, c: LIGHT_COLS[bulbs.length % LIGHT_COLS.length], ph: R() * 6.28, sp: 1.5 + R() * 2.5, front: true }); }
+    }
+  }
+  // fairy lights deeper inside the branches
+  for (let i = 0; i < 140; i++) {
+    const y = TOP + 30 + (TH - 40) * Math.sqrt(R()), x = CX + (R() * 2 - 1) * halfW(y) * .85;
+    bulbs.push({ x, y, c: R() < .6 ? '#fff1c9' : LIGHT_COLS[(R() * LIGHT_COLS.length) | 0], ph: R() * 6.28, sp: 2 + R() * 3, front: false });
+  }
+}
+const sprites = {};
+function glow(col){
+  if (sprites[col]) return sprites[col];
+  const s = document.createElement('canvas'); s.width = s.height = 128;
+  const c = s.getContext('2d'), gr = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, '#ffffff'); gr.addColorStop(.12, col); gr.addColorStop(.35, col + '88'); gr.addColorStop(1, col + '00');
+  c.fillStyle = gr; c.fillRect(0, 0, 128, 128); return (sprites[col] = s);
+}
+
+/* ---------- background pieces ---------- */
+const R0 = rng(3);
+const bokeh = Array.from({ length: 26 }, () => ({ x: R0() * W, y: R0() * H, r: 30 + R0() ** 2 * 120, a: .05 + R0() * .14, v: 6 + R0() * 16, c: R0() < .7 ? '#ffcf7a' : '#ff6b6b' }));
+const snow = Array.from({ length: 170 }, () => ({ x: R0() * W, y: R0() * H, r: 1.2 + R0() * 3.6, v: 40 + R0() * 90, sw: R0() * 6.28, a: .45 + R0() * .5 }));
+const truck = new Image(); truck.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(T7H_SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="336" '));
+
+/* ---------- text helpers ---------- */
+function text(str, x, y, font, fill, alpha, opts = {}){
+  if (alpha <= 0) return;
+  g.save(); g.globalAlpha = alpha; g.font = font; g.textAlign = opts.align || 'center'; g.textBaseline = 'alphabetic';
+  if ('letterSpacing' in g) g.letterSpacing = opts.ls || '0px';
+  if (opts.shadow) { g.shadowColor = opts.shadow; g.shadowBlur = opts.blur || 18; g.shadowOffsetY = 4; }
+  g.fillStyle = fill; g.fillText(str, x, y + (opts.rise || 0)); g.restore();
+}
+function goldFill(y0, y1){ const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, '#fff3c4'); gr.addColorStop(.5, '#ffd24a'); gr.addColorStop(1, '#d99a0c'); return gr; }
+function star(x, y, r, rot){
+  g.beginPath();
+  for (let i = 0; i < 10; i++) { const a = rot - Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  g.closePath();
+}
+
+/* ---------- one frame at time t (seconds) ---------- */
+function draw(t){
+  // red velvet background
+  let gr = g.createRadialGradient(W / 2, H * .42, 80, W / 2, H * .5, H * .78);
+  gr.addColorStop(0, '#c8172f'); gr.addColorStop(.45, '#8e0b1e'); gr.addColorStop(1, '#3a0309');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // soft folds of light
+  g.globalCompositeOperation = 'lighter';
+  for (const b of bokeh) {
+    const y = ((b.y - t * b.v) % H + H) % H;
+    const s = glow(b.c); g.globalAlpha = b.a; g.drawImage(s, b.x - b.r, y - b.r, b.r * 2, b.r * 2);
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  // vignette
+  gr = g.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .75);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(20,0,3,.55)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+
+  const lightsOn = (yy) => ease((t - (1.4 + (1 - (yy - TOP) / TH) * 1.9)) / .35);
+  const allOn = ease((t - 1.4) / 2.2);
+
+  // warm glow behind the tree once lit
+  gr = g.createRadialGradient(CX, 1010, 40, CX, 1010, 560);
+  gr.addColorStop(0, `rgba(255,190,90,${.32 * allOn})`); gr.addColorStop(1, 'rgba(255,150,60,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+
+  // snowy ground
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(CX, BASE + 48, 430, 46, 0, 0, 7); g.fill();
+  gr = g.createLinearGradient(0, BASE - 10, 0, BASE + 80); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#e8dccd');
+  g.fillStyle = gr; g.beginPath(); g.ellipse(CX, BASE + 30, 400, 42, 0, 0, 7); g.fill();
+
+  // tree (fades in), then a dimming veil that lifts as the lights come on
+  const treeIn = ease(t / .9);
+  g.globalAlpha = treeIn; g.drawImage(tree, 0, 0);
+  g.globalAlpha = (1 - allOn) * .45 * treeIn; g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = '#050a06'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+
+  // wires
+  g.strokeStyle = 'rgba(10,30,16,.7)'; g.lineWidth = 1.6;
+  for (const p of wires) { g.globalAlpha = treeIn; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+  g.globalAlpha = 1;
+
+  // bulbs
+  g.globalCompositeOperation = 'lighter';
+  for (const b of bulbs) {
+    const on = lightsOn(b.y) * treeIn;
+    const tw = reduce ? 1 : .62 + .38 * Math.sin(t * b.sp + b.ph);
+    const k = on * tw, r = b.front ? 34 : 20;
+    if (k <= 0.01) continue;
+    g.globalAlpha = k * (b.front ? 1 : .7); g.drawImage(glow(b.c), b.x - r, b.y - r, r * 2, r * 2);
+  }
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  for (const b of bulbs) if (b.front) {
+    const on = lightsOn(b.y) * treeIn;
+    g.fillStyle = on > .2 ? '#ffffff' : 'rgba(40,40,40,.8)'; g.globalAlpha = .6 + .4 * on;
+    g.beginPath(); g.ellipse(b.x, b.y, 3.2, 4.6, 0, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+
+  // star
+  const sOn = ease((t - 3.2) / .5), flash = Math.exp(-Math.max(0, t - 3.3) * 2.2) * sOn;
+  const sx = CX, sy = TOP - 30;
+  g.globalCompositeOperation = 'lighter';
+  g.globalAlpha = .55 * sOn + .5 * flash; const gs = 130 + 170 * flash; g.drawImage(glow('#ffd24a'), sx - gs, sy - gs, gs * 2, gs * 2);
+  // rays
+  g.save(); g.translate(sx, sy); g.rotate(t * .25);
+  for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.globalAlpha = .18 * sOn; g.fillStyle = '#fff1b0'; g.beginPath(); g.moveTo(0, -6); g.lineTo(95 + (i % 2) * 45, 0); g.lineTo(0, 6); g.fill(); }
+  g.restore();
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = treeIn;
+  star(sx, sy, 50, 0);
+  gr = g.createLinearGradient(sx, sy - 50, sx, sy + 40); gr.addColorStop(0, sOn > .1 ? '#fff6cf' : '#8a6a20'); gr.addColorStop(1, sOn > .1 ? '#f2a900' : '#5a4310');
+  g.fillStyle = gr; g.fill(); g.strokeStyle = '#a06e00'; g.lineWidth = 2; g.stroke();
+  g.globalAlpha = 1;
+
+  // gifts and the T7H at the foot of the tree
+  const gifts = [[CX - 300, BASE - 6, 120, 92, '#f2e6c8', '#c8172f'], [CX - 190, BASE + 14, 96, 70, '#d6a419', '#fff3d6'], [CX - 60, BASE + 30, 92, 64, '#1e6b35', '#ffd24a']];
+  for (const [x, y, w, h, c, rib] of gifts) {
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x, y + h * .5, w * .6, 10, 0, 0, 7); g.fill();
+    g.fillStyle = c; g.fillRect(x - w / 2, y - h / 2, w, h);
+    g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(x + w * .15, y - h / 2, w * .35, h);
+    g.fillStyle = rib; g.fillRect(x - 7, y - h / 2, 14, h); g.fillRect(x - w / 2, y - 7, w, 14);
+    g.beginPath(); g.ellipse(x - 16, y - h / 2 - 9, 18, 10, -.5, 0, 7); g.ellipse(x + 16, y - h / 2 - 9, 18, 10, .5, 0, 7); g.fill();
+  }
+  if (truck.complete && truck.naturalWidth) {
+    const tw2 = 250, th2 = tw2 * 84 / 160, drive = reduce ? 0 : Math.sin(t * .6) * 6;
+    g.drawImage(truck, CX + 120 + drive, BASE - th2 + 46, tw2, th2);
+  }
+
+  // falling snow, in front of everything
+  g.fillStyle = '#ffffff';
+  for (const s of snow) {
+    const y = (s.y + t * s.v) % (H + 20) - 10, x = s.x + Math.sin(t * .8 + s.sw) * 18;
+    g.globalAlpha = s.a; g.beginPath(); g.arc(x, y, s.r, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+
+  // words
+  const a1 = ease((t - .3) / .9), a2 = ease((t - .9) / .9), a3 = ease((t - 4) / .8), a4 = ease((t - 4.6) / .8), a5 = ease((t - 5.2) / .8);
+  text('✦  ЭРХЭМ ТӨЛӨВЛӨГЧ ТАНЫГ  ✦', W / 2, 300, '600 34px "EB Garamond", Georgia, serif', '#ffe6b0', a1, { ls: '7px', rise: (1 - a1) * 20 });
+  text('Шинэ жилийн', W / 2, 448, '400 150px "Great Vibes", cursive', goldFill(330, 470), a2, { shadow: 'rgba(60,0,8,.55)', blur: 24, rise: (1 - a2) * 26 });
+  text('БАЯРТ УРЬЖ БАЙНА', W / 2, 530, '600 52px "EB Garamond", Georgia, serif', '#fff8ea', a2, { ls: '12px', shadow: 'rgba(60,0,8,.5)', rise: (1 - a2) * 20 });
+
+  // date row with a gold ring
+  const dy = 1470 + (1 - a3) * 24;
+  g.save(); g.globalAlpha = a3;
+  g.strokeStyle = 'rgba(255,214,140,.75)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(170, dy - 46); g.lineTo(460, dy - 46); g.moveTo(620, dy - 46); g.lineTo(910, dy - 46); g.moveTo(170, dy + 46); g.lineTo(460, dy + 46); g.moveTo(620, dy + 46); g.lineTo(910, dy + 46); g.stroke();
+  g.lineWidth = 5; g.strokeStyle = '#f2b400'; g.beginPath(); g.arc(540, dy, 78, 0, 7); g.stroke();
+  g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,214,140,.7)'; g.beginPath(); g.arc(540, dy, 68, 0, 7); g.stroke();
+  g.restore();
+  text('12-Р САР', 315, dy + 14, '600 40px "EB Garamond", Georgia, serif', '#fff8ea', a3, { ls: '6px' });
+  text('2026', 765, dy + 14, '600 40px "EB Garamond", Georgia, serif', '#fff8ea', a3, { ls: '8px' });
+  text('24', 540, dy + 30, '600 86px "EB Garamond", Georgia, serif', goldFill(dy - 50, dy + 34), a3);
+  text('Пүрэв гараг', W / 2, 1600, 'italic 500 40px "EB Garamond", Georgia, serif', '#ffd9a0', a4);
+  text('Тээврийн төлөвлөлт, засварын алба', W / 2, 1668, '700 40px Nunito, sans-serif', '#fff8ea', a5, { shadow: 'rgba(40,0,6,.6)', blur: 12 });
+}
+
+/* ---------- start ---------- */
+async function ready(){
+  await Promise.all(['150px "Great Vibes"', '600 40px "EB Garamond"', 'italic 500 40px "EB Garamond"', '700 40px Nunito'].map((f) => document.fonts.load(f, 'Шинэ жилийн ӨҮ')));
+  await new Promise((r) => { if (truck.complete) r(); else { truck.onload = r; truck.onerror = r; } });
+  buildTree(); buildLights();
+}
+window.draw = draw;
+window.storyReady = ready();
+if (!/[?&]render\b/.test(location.search)) {
+  window.storyReady.then(() => {
+    const t0 = performance.now();
+    const loop = (now) => { const t = (now - t0) / 1000; draw(reduce ? DUR : t % (DUR + 2)); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+}
+</script>
+</body>
+</html>
