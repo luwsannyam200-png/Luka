@@ -4,7 +4,7 @@
   jingle_bells_F_ayatai.mp3   — фонограм + морин хуурын дуугаар үндсэн ая
   jingle_bells_F_ayagui.mp3   — зөвхөн фонограм (ая байхгүй, амьдаар тоглоход)
 
-Бүтэц (4/4, 138 bpm):
+Бүтэц (4/4, 160 bpm):
   4 цохилт тоолуур → Оршил (4 хэмжүүр) → Бадаг 1 → Дахилт →
   Бадаг 2 → Дахилт → Дахилт (төгсгөл) → Төгсгөлийн цохилт
 
@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 44100
-BPM = 138
+BPM = 160
 BEAT = 60.0 / BPM
 BAR = 4
 OUT = Path(__file__).resolve().parent
