@@ -4,6 +4,7 @@
   jingle_bells_F_ayatai.mp3   — фонограм + морин хуурын дуугаар үндсэн ая
   jingle_bells_F_ayagui.mp3   — зөвхөн фонограм (ая байхгүй, амьдаар тоглоход)
 
+Хэмнэл: морин төвөргөөн (ТУМ та-ка) — туурай, басс, хонх бүгд дагана.
 Бүтэц (4/4, 160 bpm):
   4 цохилт тоолуур → Оршил (4 хэмжүүр) → Бадаг 1 → Дахилт →
   Бадаг 2 → Дахилт → Дахилт (төгсгөл) → Төгсгөлийн цохилт
@@ -200,9 +201,23 @@ def root(name, octave=2):
     return 12 * (octave + 1) + NOTE_IDX[CH[name][0]]
 
 
+def hoof(vel, high=True):
+    """Морины туурайн 'тах' — модон, хонхорхой дуу (кокос хальс шиг)."""
+    t = tvec(0.09)
+    f0 = 1050 if high else 760
+    tone = np.sin(2 * np.pi * f0 * t) + 0.5 * np.sin(2 * np.pi * f0 * 1.6 * t)
+    click = np.diff(rng.standard_normal(len(t)), prepend=0) * np.exp(-t * 300)
+    return vel * (tone * np.exp(-t * 55) + 0.4 * click)
+
+
+# Морин төвөргөөн: цохилт бүрт "ТАХ . та-ка" (0, ¾-ийн өмнө 2 богино) → TУМ та-ка TУМ та-ка
+GALLOP = ((0.0, 1.0), (0.5, 0.55), (0.75, 0.7))
+
 # ---------------------------------------------------------------- render
+# Тоолуур: 1 хэмжүүр туурайн төвөргөөн (цохилт бүр онцлогтой)
 for b in range(COUNT_IN):
-    add("drums", b, stick(0.9 if b == 0 else 0.6))
+    for off, v in GALLOP:
+        add("drums", b + off, hoof(v * (1.0 if off == 0 else 0.8), high=(off != 0.5)))
 
 beat = COUNT_IN
 for sname, chords, melody in SECTIONS:
@@ -213,35 +228,41 @@ for sname, chords, melody in SECTIONS:
         b0 = s0 + bi * BAR
         last_bar = bi == nb - 1
         r, fifth = root(ch), root(ch) + 7
-        # Басс: хөгжилтэй 8-тын хэмнэл (root . root fifth | octave . fifth root)
-        for off, m, v in ((0, r, 1.0), (1, r, .75), (1.5, fifth, .7), (2, r + 12, .85),
-                          (3, fifth, .75), (3.5, r, .7)):
-            add("bass", b0 + off, bass_note(hz(m), 0.42 * BEAT * 2, v))
-        # Төгөлдөр хуур: 1 дээр аккорд, "ба" цохилтууд дээр богино цохилт (polka/swing)
+        # Басс: төвөргөөн хэмнэл — цохилт бүрт ТУМ та-ка (1,3 дээр үндэс, 2,4 дээр квинт)
+        for beat_i in range(4):
+            base = r if beat_i % 2 == 0 else fifth
+            add("bass", b0 + beat_i, bass_note(hz(base), 0.4 * BEAT, 1.0))
+            add("bass", b0 + beat_i + 0.5, bass_note(hz(base), 0.2 * BEAT, 0.6))
+            add("bass", b0 + beat_i + 0.75, bass_note(hz(base + (12 if beat_i % 2 else 0)), 0.2 * BEAT, 0.7))
+        # Төгөлдөр хуур: 1, 3 дээр аккорд, 2, 4-ийн өмнө төвөргөөн "та-ка"
         vs = voicing(ch)
         for m in vs:
-            add("piano", b0, piano(hz(m), 0.6 * BEAT, 0.35))
-            for off in (0.5, 1.5, 2.5, 3.5):
-                add("piano", b0 + off, piano(hz(m + 12 if off in (1.5, 3.5) else m), 0.3 * BEAT, 0.3))
-        # Бөмбөр
+            for off, v, d in ((0, .35, .8), (1, .3, .35), (1.5, .2, .2), (1.75, .25, .2),
+                              (2, .32, .8), (3, .3, .35), (3.5, .2, .2), (3.75, .25, .2)):
+                add("piano", b0 + off, piano(hz(m + (12 if off in (1, 3) else 0)), d * BEAT, v))
+        # Бөмбөр + туурай
         if last_bar:
-            # ажлын төгсгөлд snare-ийн дуугаралт (fill)
             add("drums", b0, kick(1.0))
             add("drums", b0 + 1, snare(0.8))
             for k in range(8):
                 add("drums", b0 + 2 + k * 0.25, snare(0.35 + 0.08 * k))
+            for beat_i in range(2):
+                for off, v in GALLOP:
+                    add("drums", b0 + beat_i + off, hoof(v, high=(off != 0.5)))
         else:
-            for off in (0, 1.5 if bi % 2 else 2, 2.5 if bi % 2 else 2):
+            for off in (0, 2):
                 add("drums", b0 + off, kick(1.0))
             for off in (1, 3):
-                add("drums", b0 + off, snare(0.8))
-                add("drums", b0 + off, clap(0.5))
-            for e in range(8):
-                add("drums", b0 + e * 0.5, hat(0.35 if e % 2 else 0.22, open_=(e == 7)))
-        # Чарганы хонх: 16-тын хэмнэл, 2 ба 4 дээр онцолно
-        for sx in range(16):
-            v = 1.0 if sx in (4, 12) else (0.55 if sx % 2 == 0 else 0.3)
-            add("bells", b0 + sx * 0.25, sleigh(v))
+                add("drums", b0 + off, snare(0.6))
+                add("drums", b0 + off, clap(0.4))
+            for beat_i in range(4):
+                for off, v in GALLOP:
+                    add("drums", b0 + beat_i + off, hoof(v, high=(off != 0.5)))
+        # Чарганы хонх: туурайн хэмнэлийг дагана
+        for beat_i in range(4):
+            for off, v in GALLOP:
+                acc = 1.0 if (off == 0 and beat_i % 2) else 0.6
+                add("bells", b0 + beat_i + off, sleigh(v * acc))
     if sname == "intro":
         mb = s0
         for note, d in INTRO_GLOCK:
